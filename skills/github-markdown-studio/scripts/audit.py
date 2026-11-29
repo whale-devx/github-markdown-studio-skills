@@ -40,7 +40,7 @@ def reference_without_footnotes(state, start_line, end_line, silent):
     return reference_rule(state, start_line, end_line, silent)
 
 
-PARSER = MarkdownIt("commonmark").enable(["table", "strikethrough"])
+PARSER = MarkdownIt("commonmark", {"store_labels": True}).enable(["table", "strikethrough"])
 PARSER.block.ruler.at("reference", reference_without_footnotes)
 
 
@@ -207,7 +207,9 @@ class Auditor:
         if path in self.documents:
             return self.documents[path]
         metadata, body, offset = split_frontmatter(read_text(path))
-        tokens = PARSER.parse(body)
+        env = {}
+        tokens = PARSER.parse(body, env)
+        definitions = env.get("references", {})
         for token in tokens:
             if token.map:
                 token.map = [number + offset for number in token.map]
@@ -217,6 +219,9 @@ class Auditor:
             if token.type == "html_block":
                 html.fragment(token.content, 1)
             for child in token.children or []:
+                definition = definitions.get(child.meta.get("label"))
+                if definition:
+                    child.meta["definition_line"] = definition["map"][0] + offset + 1
                 if child.type == "html_inline":
                     html.fragment(child.content, 1)
         anchors.update(html.anchors)
@@ -242,7 +247,8 @@ class Auditor:
         if not isinstance(extra, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in extra.items()):
             error("metadata must map strings to strings; quote version numbers.")
 
-    def check_link(self, source: Path, url: str, line: int) -> None:
+    def check_link(self, source: Path, url: str, use_line: int, definition_line: int | None = None) -> None:
+        line = definition_line or use_line
         try:
             parsed = urlsplit(url)
             scheme = parsed.scheme.lower()
@@ -252,7 +258,7 @@ class Auditor:
                 else:
                     self.external_links += 1
                     if self.external_references is not None:
-                        self.external_references.append((source.relative_to(self.root).as_posix(), line, url))
+                        self.external_references.append((source.relative_to(self.root).as_posix(), use_line, url))
                 return
             raw = unquote(parsed.path)
             if "\x00" in raw or "\\" in raw:
@@ -284,7 +290,7 @@ class Auditor:
             self.add(path, "error", "DOCUMENT_PARSE", 1, f"Cannot read/parse document ({type(exc).__name__}).")
             return
         self.checked += 1
-        references: list[tuple[str, int]] = []
+        references: list[tuple[str, int] | tuple[str, int, int | None]] = []
         html = HTMLChecks(lambda severity, code, line, message: self.add(path, severity, code, line, message), references)
         previous = 0
         for token in tokens:
@@ -298,17 +304,17 @@ class Auditor:
                 html.fragment(token.content, line)
             for child in token.children or []:
                 if child.type == "link_open":
-                    references.append((child.attrGet("href") or "", line))
+                    references.append((child.attrGet("href") or "", line, child.meta.get("definition_line")))
                 elif child.type == "image":
-                    references.append((child.attrGet("src") or "", line))
+                    references.append((child.attrGet("src") or "", line, child.meta.get("definition_line")))
                     if not child.content.strip():
                         self.add(path, "warning", "IMAGE_ALT", line, "Describe meaningful images; review empty alt text manually.")
                 elif child.type == "html_inline":
                     html.fragment(child.content, line)
         html.finish()
         advanced.check(text, tokens, lambda severity, code, line, message: self.add(path, severity, code, line, message), self.surface, self.pr_target)
-        for url, line in references:
-            self.check_link(path, url, line)
+        for reference in references:
+            self.check_link(path, *reference)
 
     def check_translations(self, manifest: Path) -> None:
         try:
