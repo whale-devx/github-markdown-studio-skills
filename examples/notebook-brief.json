@@ -1,0 +1,24 @@
+{
+  "purpose": "Teach authors to describe a visible location in alt text.",
+  "audience": "Documentation authors",
+  "source_references": [
+    "../skills/github-markdown-studio/references/visual-explanations.md"
+  ],
+  "tool": "Codex built-in image generation and editing",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "locales": [
+    "en",
+    "th"
+  ],
+  "light_prompt": "Photograph for a reproducible documentation accessibility exercise. Audience: documentation authors learning to describe a visual cue in alt text. Landscape 3:2 overhead still life. One closed unbranded blue cloth notebook centered on a light ivory tabletop, viewed straight down, its spine on the left. A single vivid orange index tab protrudes from the middle of the right edge. No other objects or markings, no print, no symbols, no logos. The tab must be clearly visible at thumbnail width. Natural soft light, restrained editorial photography. The notebook occupies about half the frame, with clear negative space around all edges. The second theme will reuse the exact framing. English and Thai captions will be outside the pixels.",
+  "dark_edit_prompt": "Edit the supplied notebook photograph to create its dark documentation theme. Change the ivory tabletop only to matte dark charcoal. Preserve the exact overhead crop, the notebook position, blue cloth cover and left spine, and the solitary bright orange index tab at the middle of the right edge. Keep enough soft side lighting to distinguish its silhouette. Do not add any objects, writing, marks, logos, or graphics.",
+  "edit_reference": "Original generated light PNG",
+  "output_files": [
+    "assets/notebook.light.jpg",
+    "assets/notebook.dark.jpg"
+  ],
+  "review": "Agent inspected the original and edited compositions. Independent reader and translation reviews remain open."
+}

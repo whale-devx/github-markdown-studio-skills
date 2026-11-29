@@ -268,8 +268,22 @@ python skills/github-markdown-studio/scripts/render_diagram.py examples/workflow
 
 The browser review is a local development check, not part of the bundled regression suite. The GitHub Actions workflow is configured for Python 3.10 and 3.13; a workflow configuration is not proof that a remote run has passed. Dependency ranges allow compatible minor updates, so record the resolved versions when reproducing a result.
 
+## Host image generation and editing on 2026-11-30
+
+On Windows, Codex's built-in image tool generated the light illustration, then edited
+that original as its reference for the dark theme. Both 1536 by 1024 images were encoded
+as JPEG for the [English and Thai example](../examples/notebook-image.md).
+The [brief and prompts](../examples/notebook-brief.json) identify the visible detail and each operation.
+
+A local Chromium 159.0.8154.6 rendering trial used the example's two picture elements
+with a responsive image width. Both localized elements loaded the expected JPEG at
+320 and 960 CSS-pixel viewport widths in light and dark mode. At the narrow width
+the rendered images were 304 pixels wide. Visual inspection found the single orange
+tab at the right edge in both. Independent reader comprehension and native translation
+review remain open.
+
 ## Outstanding checks after the dated runs
 
-The Windows entries above cover installation, explicit host use and the four live diagram viewers in two themes. Project-only discovery, remote link availability, host image generation, native review of additional languages and comparative agent benchmarks remain open.
+The Windows entries above cover installation, explicit host use and the four live diagram viewers in two themes. Project-only discovery, remote link availability, native review of additional languages and comparative agent benchmarks remain open.
 
 The Arabic renderer test is a structural smoke test, not native linguistic or visual approval. English and Thai examples were reviewed as authored content, not certified by an independent translation reviewer.
