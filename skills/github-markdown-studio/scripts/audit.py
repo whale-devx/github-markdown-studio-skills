@@ -93,16 +93,21 @@ def slug(text: str) -> str:
 
 def heading_ids(tokens: list) -> set[str]:
     used: set[str] = set()
+    next_suffix: dict[str, int] = {}
     for index, token in enumerate(tokens):
         if token.type != "heading_open" or index + 1 >= len(tokens):
             continue
         inline = tokens[index + 1]
         label = "".join(t.content for t in inline.children or [] if t.type in {"text", "code_inline", "image"})
         base = slug(label)
-        candidate, count = base, 0
-        while candidate in used:
-            count += 1
-            candidate = f"{base}-{count}"
+        candidate = base
+        if candidate in used:
+            suffix = next_suffix.get(base, 1)
+            candidate = f"{base}-{suffix}"
+            while candidate in used:
+                suffix += 1
+                candidate = f"{base}-{suffix}"
+            next_suffix[base] = suffix + 1
         used.add(candidate)
     return used
 
