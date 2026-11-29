@@ -304,4 +304,4 @@ review remain open.
 
 The Windows entries above cover installation, explicit host use and the four live diagram viewers in two themes. Project-only discovery, remote link availability, native review of additional languages and comparative agent benchmarks remain open.
 
-The Arabic renderer test is a structural smoke test, not native linguistic or visual approval. English and Thai examples were reviewed as authored content, not certified by an independent translation reviewer.
+The [Arabic mixed-direction trial](../evals/rtl/README.md) covers browser text placement in both themes at two widths. Native language review remains open. English and Thai examples were reviewed as authored content, not certified by an independent translation reviewer.
