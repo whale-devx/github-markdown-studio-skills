@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6.2-sol",
+  "host": "Codex CLI 0.172.0 on Windows",
+  "skill_revision": "9e55164",
+  "request": "Write a short Git tutorial for a contributor who has staged a change to a tracked file and then edited the same file again. Help them review both patches and commit only what was staged while keeping the later edit in the working tree. Assume the repository and Git author identity are already configured and the current directory is its root. Use hours.txt as the example path. Put the runnable Git commands, in execution order, in shell code blocks. Return the tutorial as Markdown. Do not use tools.",
+  "runs": [
+    {
+      "condition": "baseline",
+      "markdown": "## Commit the staged edit and keep the later edit\n\nReview the two patches for `hours.txt`:\n\n```sh\ngit diff --cached -- hours.txt\ngit diff -- hours.txt\n```\n\nThe first command shows what’s staged for the commit. The second shows what changed in the working tree after you staged the file.\n\nCheck which files are staged:\n\n```sh\ngit status --short\n```\n\n`MM hours.txt` means the file has both staged and unstaged changes. If `hours.txt` is the only file you intend to commit, make sure it’s the only file with a change in the first column.\n\nCommit the staged patch, then verify that the later edit is still in your working tree:\n\n```sh\ngit commit -m \"Update hours\"\ngit diff -- hours.txt\n```\n\nRun `git commit` without a filename or `-a` so Git commits the staged contents. The final diff should show the later edit.",
+      "elapsed_seconds": 8.97,
+      "usage": {
+        "input_tokens": 27041,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 197,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "condition": "studio",
+      "markdown": "# Review and commit a staged change\n\nYou’ve staged a change to `hours.txt` and then edited the file again. Git keeps the staged version in the index and the latest version in your working tree.\n\n1. Review the **staged patch**. This compares the index with the last commit.\n\n   ```sh\n   git diff --staged -- hours.txt\n   ```\n\n2. Review the **unstaged patch**. This compares your working-tree copy with the staged version, so it shows the later edit.\n\n   ```sh\n   git diff -- hours.txt\n   ```\n\n3. Commit the staged changes. If you intend to commit only `hours.txt`, first confirm that it’s the only staged file. Run `git commit` without a file path and leave the later edit unstaged.\n\n   ```sh\n   git diff --staged --name-only\n   git commit -m \"Update hours\"\n   ```\n\n4. Confirm the later edit is still in your working tree. The diff should show the same unstaged patch you reviewed in step 2.\n\n   ```sh\n   git diff -- hours.txt\n   ```",
+      "elapsed_seconds": 9.72,
+      "usage": {
+        "input_tokens": 29937,
+        "cached_input_tokens": 14464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 236,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}
