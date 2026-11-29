@@ -1,0 +1,66 @@
+[
+  {
+    "task": "diagram",
+    "skill": "github-markdown-studio",
+    "elapsed_seconds": 39.99,
+    "tokens": {
+      "totalTokens": 156366,
+      "inputTokens": 155682,
+      "cachedInputTokens": 136448,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 684,
+      "reasoningOutputTokens": 0
+    },
+    "tool_items": 3,
+    "sha256": "f268e97d66ba8888ea86f228e03a47c1e70372bfc4e958a9824e51e84a21fb46",
+    "markdown": "# How `BananaSlug#slug` resolves collisions\n\nEach call returns a slug that is available in the instance’s `occurrences` map. The loop checks every candidate, including names it generates with a numeric suffix. [Implementation](index.js)\n\n```mermaid\nflowchart TD\n    start([\"Call BananaSlug#slug(value, maintainCase)\"])\n    base[\"Set result to slug(value, maintainCase === true)<br/>Save result as originalSlug\"]\n    taken{\"Is result an own key<br/>in this.occurrences?\"}\n    increment[\"Increment this.occurrences[originalSlug]\"]\n    retry[\"Set result to originalSlug + '-' + this.occurrences[originalSlug]\"]\n    record[\"Set this.occurrences[result] to 0\"]\n    done([\"Return result\"])\n\n    start --> base --> taken\n    taken -->|Yes| increment --> retry --> taken\n    taken -->|No| record --> done\n```\n\nThe method generates the base slug, preserving case only when `maintainCase` is exactly `true`. While the candidate is already recorded, it increments the counter for the original base, builds a new candidate from that base and counter, and checks again. It records the first free candidate with a counter of `0` before returning it.\n\nOn a fresh instance, `slug(\"Intro\")` returns `intro`, and `slug(\"Intro-1\")` returns `intro-1`. The next `slug(\"Intro\")` finds `intro` taken, increments its counter to `1`, and tries `intro-1`. That name is also taken, so the method increments the `intro` counter to `2`, records `intro-2`, and returns it.\n"
+  },
+  {
+    "task": "diagram",
+    "skill": "mermaid-diagrams",
+    "elapsed_seconds": 52.22,
+    "tokens": {
+      "totalTokens": 156555,
+      "inputTokens": 156022,
+      "cachedInputTokens": 127232,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 533,
+      "reasoningOutputTokens": 0
+    },
+    "tool_items": 2,
+    "sha256": "f8caddd649b1bf1d1222aa08404ddc86a311f53e93b88a97ca155f5cab38279b",
+    "markdown": "# Heading slug flow\n\n[`BananaSlug#slug(value, maintainCase)`](./index.js) uses the instance’s `occurrences` map to track issued slugs and the suffix counters used to resolve collisions.\n\n```mermaid\nflowchart TD\n    Start([\"BananaSlug#slug(value, maintainCase)\"])\n    Normalize[\"Set result = slug(value, maintainCase === true)<br/>Save result as originalSlug\"]\n    Taken{\"Is result an own key of occurrences?\"}\n    Increment[\"Increment occurrences[originalSlug]\"]\n    Retry[\"Set result = originalSlug + '-' + occurrences[originalSlug]\"]\n    Record[\"Set occurrences[result] = 0\"]\n    Return([\"Return result\"])\n\n    Start --> Normalize --> Taken\n    Taken -->|Yes| Increment --> Retry --> Taken\n    Taken -->|No| Record --> Return\n```\n\nThe helper produces the first candidate. Each time a candidate is already taken, the method increments the counter for `originalSlug` and builds another candidate from that same base. It records the first unused candidate with a counter of `0`, then returns it.\n\nOn a fresh instance, headings `Intro` and `Intro-1` reserve `intro` and `intro-1`. A third heading, `Intro`, first collides with `intro` and increments its counter to `1`. The resulting `intro-1` also collides, so the method increments the `intro` counter to `2`, records `intro-2` with a counter of `0`, and returns `intro-2`.\n"
+  },
+  {
+    "task": "readme",
+    "skill": "create-readme",
+    "elapsed_seconds": 62.76,
+    "tokens": {
+      "totalTokens": 207086,
+      "inputTokens": 206141,
+      "cachedInputTokens": 166144,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 945,
+      "reasoningOutputTokens": 0
+    },
+    "tool_items": 4,
+    "sha256": "83b046f35860c0f19e50a0385d89bd6784dbba7c097cdc3e4068bc12301fe6df",
+    "markdown": "# github-slugger\n\nGenerate GitHub-style anchor slugs from Markdown heading text. Use one slugger per document to give repeated headings distinct anchors and build links for a table of contents.\n\n## Install\n\n```sh\nnpm install github-slugger\n```\n\n## Build a table of contents for several documents\n\nSave this example as `toc.mjs` and run `node toc.mjs`. Each document supplies its heading text in the order the headings appear.\n\n```js\nimport GithubSlugger from 'github-slugger'\n\nconst documents = [\n  { path: 'guide.md', headings: ['Getting Started', 'Examples', 'Examples'] },\n  { path: 'reference.md', headings: ['Examples', 'API Options'] },\n]\n\nfor (const { path, headings } of documents) {\n  const slugger = new GithubSlugger()\n\n  for (const heading of headings) {\n    const id = slugger.slug(heading)\n    console.log(`- [${heading}](${path}#${id})`)\n  }\n}\n```\n\nThe script prints these Markdown links:\n\n```text\n- [Getting Started](guide.md#getting-started)\n- [Examples](guide.md#examples)\n- [Examples](guide.md#examples-1)\n- [Examples](reference.md#examples)\n- [API Options](reference.md#api-options)\n```\n\nPass plain heading text to the slugger. If you render the headings yourself, use the same generated `id` for the heading and the link fragment. Generate slugs in document order before filtering which headings appear in the table of contents so earlier headings still count toward duplicate suffixes.\n\n## Choose a slug API\n\n| API | When to use it | Result for two calls with `'Examples'` |\n| --- | --- | --- |\n| `new GithubSlugger().slug(text)` on a shared instance | Generate unique anchors within a document. The instance tracks every slug it has issued and skips suffixes that are already taken. | `examples`, `examples-1` |\n| Named export `slug(text)` | Convert text independently of earlier calls. Use it when you only need the base slug. | `examples`, `examples` |\n\nBoth APIs lowercase by default, remove characters matched by the package’s character filter, and replace spaces with hyphens. Pass `true` as the second argument to preserve case. See the [implementation](./index.js).\n\n```js\nimport { slug } from 'github-slugger'\n\nconsole.log(slug('API Options'))       // api-options\nconsole.log(slug('API Options', true)) // API-Options\n```\n\n## Start another document\n\nCreate a fresh `GithubSlugger` for each document, as in the example. If you reuse an instance while processing documents sequentially, call `slugger.reset()` **before** processing the next document. This clears all recorded slugs so a heading such as `Examples` can start at `examples` again.\n"
+  },
+  {
+    "task": "readme",
+    "skill": "github-markdown-studio",
+    "elapsed_seconds": 56.64,
+    "tokens": {
+      "totalTokens": 240295,
+      "inputTokens": 239249,
+      "cachedInputTokens": 193664,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1046,
+      "reasoningOutputTokens": 0
+    },
+    "tool_items": 4,
+    "sha256": "a599047b6cc002b58f59af5d25d356a98feb10593f4f93cd3d596ba913879264",
+    "markdown": "# github-slugger\n\nGenerate GitHub-style heading slugs for a table of contents. Pass plain heading text from your Markdown parser, then prepend `#` to the slug for a link within the document or add it after the document path for a cross-document link.\n\n## Build a table of contents across documents\n\n```sh\nnpm install github-slugger\n```\n\nSave this example as `toc.mjs` and run `node toc.mjs`. The heading arrays stand in for the text your parser extracts in document order.\n\n```js\nimport GithubSlugger from 'github-slugger'\n\nconst documents = [\n  { path: 'guide.md', headings: ['Getting Started', 'Examples', 'Examples'] },\n  { path: 'reference.md', headings: ['Examples'] }\n]\n\nfunction buildToc({ path, headings }) {\n  const slugger = new GithubSlugger()\n\n  return headings.map(heading => {\n    const id = slugger.slug(heading)\n    return `- [${heading}](${path}#${id})`\n  })\n}\n\nconsole.log(documents.flatMap(buildToc).join('\\n'))\n```\n\n```text\n- [Getting Started](guide.md#getting-started)\n- [Examples](guide.md#examples)\n- [Examples](guide.md#examples-1)\n- [Examples](reference.md#examples)\n```\n\nGenerate slugs for each heading in document order, including headings you plan to omit from the table of contents. An earlier heading can affect a later heading’s suffix. If you also render the headings yourself, reuse the generated slug for the heading’s `id` and its TOC link.\n\n## Choose a slug API\n\n| API | Use it when | Repeated calls with `'Examples'` |\n| --- | --- | --- |\n| `slugger.slug(text)` on a `GithubSlugger` instance | You need a distinct anchor for every heading in a document. The instance tracks previous results and skips suffixes already in use. | `examples`, `examples-1`, `examples-2` |\n| `import { slug } from 'github-slugger'` | You need a standalone conversion that always gives the same result for the same input and options. | `examples`, `examples`, `examples` |\n\nBoth APIs lowercase text by default. Pass `true` as the second argument to preserve case. See the [implementation](./index.js).\n\n## Start another document\n\nCreate a fresh `GithubSlugger` for each document, as `buildToc` does above. If you reuse one instance in a sequential loop, call `slugger.reset()` before processing the next document. This clears the previous document’s slug history, so the first `Examples` heading can use `#examples` again.\n\n## License\n\n[ISC](./LICENSE)\n"
+  }
+]
