@@ -35,7 +35,7 @@
 - [x] Exercise an explicitly invoked read-only task on a real CLI host and record its trace.
 - [x] Check the live bilingual showcase at two widths with both color preferences.
 - [x] Cover exact output bytes and Windows locale handling in regression tests.
-- [ ] Repeat the edit task with working CLI credentials and isolate project-only discovery.
+- [x] Repeat the edit task with working CLI credentials and isolate project-only discovery. The [Windows Codex trial](validation.md#codex-project-only-edit-on-windows-2026-11-30) verified the enabled project entry, explicit skill read and exact README edit. The Copilot edit remains open.
 - [x] Inspect the four interactive diagram viewers in the English and Thai repository showcase at two widths and in both themes.
 - [ ] Run held-out reader tasks before a stable release.
 

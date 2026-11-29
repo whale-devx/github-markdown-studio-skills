@@ -181,6 +181,16 @@ The evaluator could see the rubric. This is a repeatable explicit-edit
 observation. Blinded reader trials, project-only discovery and the blocked
 Copilot CLI edit trial are still open.
 
+## Codex project-only edit on Windows (2026-11-30)
+
+Skills CLI 1.9.0 installed the local checkout at `aebbdcc` in a new Git project using `--skill github-markdown-studio -a codex --copy -y`. All 19 installed files matched the source after normalizing line endings. With the personal entry disabled for this process, the Codex app-server skill inventory showed exactly two matching entries: project enabled and user disabled.
+
+The fixture README had an existing shell block containing `python check.py` followed by a recovery section. The Python file printed `Shelf index ready`. The request authorized only a README edit to insert the exact output in a fenced text block below the command. A first ephemeral CLI exec session using ignored user configuration reported it could not read or edit the workspace and made no change. Its zero exit code did not establish task success.
+
+A fresh Codex CLI 0.172.0 app-server thread used gpt-6.2-sol, a workspace-write sandbox, approval policy never, disabled plugins and structured selection of the installed project skill. Its trace showed a successful read of the project manifest, a formatting reference lookup and a successful execution of `python check.py`. One ancillary discovery command exited 1. The thread completed the edit and checked the diff. The facilitator ran the script separately and compared the guide to the committed original plus the expected four-line insertion. Only the README differed among tracked files; the recovery section and command remained intact. Project-wide removal cleared the skill directory.
+
+This isolates project discovery and explicit editing on one Codex configuration. Automatic selection from a plain-text request, independent reader assessment and the blocked Copilot edit remain separate checks.
+
 ## Windows beta-readiness check (2026-11-20)
 
 The starting revision was `785bf30`. On Windows with Python 3.12, the original 131-test suite had three errors: one locale-dependent read of a Thai fixture and two attempts to create symlinks without the Windows privilege. After the fixes, 133 tests ran, 131 passed and only the two privilege-dependent cases skipped locally. SVG regeneration matched the tracked assets byte for byte. The new on-disk digest test covers Windows newline conversion.
