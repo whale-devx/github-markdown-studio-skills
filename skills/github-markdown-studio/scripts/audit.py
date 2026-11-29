@@ -387,7 +387,7 @@ def main() -> int:
         parser.error("root must be an existing directory")
     report = Auditor(args.root, args.surface, args.pr_target).run(args.paths, args.translations)
     if args.json:
-        print(json.dumps(report, ensure_ascii=False, indent=2))
+        print(json.dumps(report, indent=2))
     else:
         for item in report["findings"]:
             print(f'{item["path"]}:{item["line"]}: {item["severity"]} {item["code"]}: {item["message"]}')
@@ -397,4 +397,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="backslashreplace")
     sys.exit(main())
