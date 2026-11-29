@@ -67,3 +67,9 @@ For API use, your application reads SKILL.md and includes its text in the provid
 Audit examples/advanced-formatting.en.md. Identify one readability issue and propose a minimal edit that preserves the facts.
 
 Record the host and version, whether the host loaded the skill automatically or explicitly, and the actual output. Use public or synthetic inputs when sharing a report.
+
+## Hermes profile preload and README edit
+
+On Windows, Hermes Agent 0.22.5 loaded a full copy of the skill from an isolated profile's `skills/github-markdown-studio/` directory. The tested payload matched commit `3e73b4d39c3b9a549820d9d10926bac43e326ffb` byte for byte. Hermes used the existing Codex CLI 0.172.0 app-server runtime with gpt-6.2-sol. The session explicitly selected the skill with `hermes chat --oneshot -Q --provider openai --model gpt-6.2-sol --skills github-markdown-studio -q "<documentation request>"`.
+
+The author received a small Git project containing an inventory exporter, a sample input and an unfinished README. Only README.md changed. A separate fresh checkout replayed its single shell command and produced both documented IDs and the documented success message. Repeating with a pre-existing output file returned exit 2 and preserved the original bytes. The guide's suggested unused output path produced the export while retaining the reader's file. The [fixture, authored README and replay observations](../evals/reader-tasks/hermes-inventory.json) record one explicit invocation. Automatic discovery, independent reader comprehension and other Hermes inference runtimes remain unmeasured here.
