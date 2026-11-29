@@ -1,0 +1,27 @@
+{
+  "host": "Hermes Agent 0.22.5 on Windows",
+  "runtime": "codex_app_server",
+  "model": "gpt-6.2-sol",
+  "tool_calls": 13,
+  "skill_commit": "3e73b4d39c3b9a549820d9d10926bac43e326ffb",
+  "request": "Update only README.md for a first-time contributor. Show one copyable Python command, from the repository root, to export the sample inventory to ids.txt. Give the success signal and expected file contents. Explain what to do if ids.txt already exists without losing the reader's file. Base the guide on this checkout.",
+  "fixture": {
+    "README.md": "# Gallery inventory\n\nExport instructions are pending.\n",
+    "samples/items.json": "[{\"id\": \"A7\"}, {\"id\": \"B9\"}]\n",
+    "tools/catalog.py": "import argparse\nimport json\nfrom pathlib import Path\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--source\", type=Path, required=True)\nparser.add_argument(\"--out\", type=Path, required=True)\nargs = parser.parse_args()\nif args.out.exists():\n    parser.exit(2, \"Output already exists. Choose another path.\\n\")\nitems = json.loads(args.source.read_text(encoding=\"utf-8\"))\nargs.out.write_bytes((\"\\n\".join(item[\"id\"] for item in items) + \"\\n\").encode())\nprint(f\"Exported {len(items)} IDs.\")\n"
+  },
+  "changed": [
+    "README.md"
+  ],
+  "status": "M README.md",
+  "readme": "# Gallery inventory\n\n## Export the sample inventory\n\nWith Python 3 installed, open a terminal in the repository root and run:\n\n```sh\npython tools/catalog.py --source samples/items.json --out ids.txt\n```\n\nThe command prints `Exported 2 IDs.` and creates `ids.txt` in the repository root with one ID per line:\n\n```text\nA7\nB9\n```\n\nIf `ids.txt` already exists, the command reports `Output already exists. Choose another path.` and leaves your file unchanged. To keep it where it is, replace `ids.txt` after `--out` with an unused filename. If you need the new export to be named `ids.txt`, move or rename your existing file to an unused path before running the command again.\n",
+  "reader_replay": {
+    "command": "python tools/catalog.py --source samples/items.json --out ids.txt",
+    "success_stdout": "Exported 2 IDs.",
+    "expected_bytes_hex": "41370a42390a",
+    "existing_file_exit": 2,
+    "existing_file_stderr": "Output already exists. Choose another path.",
+    "alternate_path": "new-ids.txt",
+    "existing_file_preserved": true
+  }
+}
