@@ -74,6 +74,8 @@ packets and grading materials stay outside every author workspace.
    materials. Use fresh cases for previously exposed participants. An unknown
    cost or token count stays unknown.
 
+The [30 November authoring trial](2026-11-30.md) records four frozen outputs, executable examples and rendered diagrams. Reader trials remain open.
+
 ## Input verification on 2026-11-21
 
 Windows and Linux produced byte-identical content for all 80 files across
