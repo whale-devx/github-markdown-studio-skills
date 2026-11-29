@@ -90,6 +90,11 @@ class AuditTests(unittest.TestCase):
     def test_reference_style_link(self):
         self.assertIn("BROKEN_LOCAL_LINK", self.codes(self.report("[Guide][g]\n\n[g]: missing.md")))
 
+    def test_reference_diagnostics_locate_definition_but_alt_text_locates_use(self):
+        report = self.report("---\ntitle: Test\n---\n[Guide][G]\n\n![][photo]\n\n[g]: missing.md\n[PHOTO]: absent.png")
+        locations = [(item["code"], item["line"]) for item in report["findings"]]
+        self.assertCountEqual(locations, [("BROKEN_LOCAL_LINK", 8), ("BROKEN_LOCAL_LINK", 9), ("IMAGE_ALT", 6)])
+
     def test_link_in_table(self):
         self.assertIn("BROKEN_LOCAL_LINK", self.codes(self.report("| A |\n|---|\n| [Link](missing.md) |")))
 
