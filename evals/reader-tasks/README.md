@@ -42,3 +42,16 @@ the questions or key needs a fresh task for a held-out comparison.
 
 For a comparison between authoring skills, use the
 [paired README and Mermaid requests](../skill-comparison/README.md).
+
+## Executable tutorial trial
+
+On 30 November 2026 two fresh ephemeral Codex CLI 0.172.0 sessions on Windows received the same tutorial request. The baseline received the request alone. The Studio session also received the canonical skill text from `9e55164`. Each session used gpt-6.2-sol, a separate empty Git repository, a read-only sandbox and disabled plugins. Neither author received the grading packet or used tools. The [frozen responses](tutorial-outputs.json) include the full request, Markdown and host-reported token usage.
+
+| Author condition | Seconds | Input tokens including cached | Output tokens | Git replay |
+| --- | ---: | ---: | ---: | --- |
+| No skill text | 8.97 | 27,041 | 197 | Passed |
+| Studio instructions | 9.72 | 29,937 | 236 | Passed |
+
+Run `python evals/reader-tasks/replay_tutorial.py` from the repository root with Python 3.10+ and Git on PATH. It prepares the three file versions from the guide packet, runs each tutorial's reviewed shell-block commands through Git, and checks the actual patches, parent commit, committed contents, index and working tree. Git 2.46.2.windows.1 replayed both tutorials successfully. Each committed the staged version and preserved the later edit.
+
+This measures command correctness on one fixture. A reader still needs to interpret the instructions and recognize an unexpected staged file. No independent reader participated, and these two observations cannot establish a difference in usability.
