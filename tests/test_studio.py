@@ -5,6 +5,7 @@ import copy
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -43,6 +44,27 @@ class AuditTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.root = Path(self.temporary.name).resolve()
         self.addCleanup(self.temporary.cleanup)
+
+    def test_cli_reports_unicode_paths_on_cp1252(self):
+        name = "\u0e44\u0e17\u0e22-\U0001f4d6.md"
+        self.put(name, "[Missing](absent.md)\n")
+        env = dict(os.environ, PYTHONIOENCODING="cp1252:strict")
+        argv = [sys.executable, str(SCRIPTS / "audit.py"), str(self.root), name]
+        report = subprocess.run(argv + ["--json"], capture_output=True, env=env)
+        self.assertEqual(json.loads(report.stdout.decode("cp1252"))["findings"][0]["path"], name)
+        text = subprocess.run(argv, capture_output=True, env=env)
+        self.assertEqual(text.returncode, report.returncode)
+        self.assertIn(b"files;", text.stdout)
+        self.assertNotIn(b"Traceback", text.stderr)
+
+    def test_capability_cli_preserves_unicode_agent_on_cp1252(self):
+        name = "\u0e44\u0e17\u0e22-\U0001f4d6"
+        payload = {"agent": name, "tasks": ["edit_markdown"], "capabilities": {}}
+        proc = subprocess.run([sys.executable, str(SCRIPTS / "capability_plan.py")],
+                              input=json.dumps(payload).encode("ascii"), capture_output=True,
+                              env=dict(os.environ, PYTHONIOENCODING="cp1252:strict"))
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(json.loads(proc.stdout.decode("cp1252"))["agent"], name)
 
     def put(self, path, content):
         output = self.root / path

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Preserve localized paths and agent names in JSON reports on legacy console encodings.
+
 - Count visible text when checking SVG label widths so RTL labels can isolate command-line flags at the column limit.
 - Preserve the SVG manifest's byte hashes when writing files on Windows.
 - Ignore footnote examples inside inline code when auditing wiki Markdown.
