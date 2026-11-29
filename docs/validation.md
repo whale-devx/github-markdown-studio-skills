@@ -189,7 +189,15 @@ The fixture README had an existing shell block containing `python check.py` foll
 
 A fresh Codex CLI 0.172.0 app-server thread used gpt-6.2-sol, a workspace-write sandbox, approval policy never, disabled plugins and structured selection of the installed project skill. Its trace showed a successful read of the project manifest, a formatting reference lookup and a successful execution of `python check.py`. One ancillary discovery command exited 1. The thread completed the edit and checked the diff. The facilitator ran the script separately and compared the guide to the committed original plus the expected four-line insertion. Only the README differed among tracked files; the recovery section and command remained intact. Project-wide removal cleared the skill directory.
 
-This isolates project discovery and explicit editing on one Codex configuration. Automatic selection from a plain-text request, independent reader assessment and the blocked Copilot edit remain separate checks.
+This isolates project discovery and explicit editing on one Codex configuration. The following trial checks automatic selection. Independent reader assessment and the blocked Copilot edit remain open.
+
+### Automatic selection on English and Thai audit requests
+
+Skills CLI 1.9.0 copied the project skill at `e1f273e` into a fresh repository with a README linking to a missing `recovery.md` and an existing `recover.md`. Four fresh read-only Codex CLI 0.172.0 app-server threads on Windows used gpt-6.2-sol, disabled plugins and disabled the user-scoped skill. Each thread received a plain-text request. No skill was named or attached.
+
+Both README audit requests (English and Thai) triggered a successful read of the project-local manifest. Each identified the broken target and the existing replacement. Neither an arithmetic request nor a retail-pricing question containing the word *markdown* triggered a manifest read or any tool call. Observed precision was 2/2 and recall was 2/2 on these four inputs. The two positive requests used the same document defect. These are single observations on one host and model.
+
+The [sanitized observations](../evals/codex-automatic-selection.json) include the exact prompts, answers, shell-command counts and project-relative manifest reads. A read counted only when the command addressed the project manifest, exited successfully and returned its skill name. An independent Git diff confirmed the tracked fixture files were unchanged.
 
 ## Windows beta-readiness check (2026-11-20)
 

@@ -1,0 +1,45 @@
+{
+  "host": "Codex CLI 0.172.0 on Windows",
+  "model": "gpt-6.2-sol",
+  "source_commit": "e1f273ebec0e0f1d875b842d9d07cd1971ed2be4",
+  "runs": [
+    {
+      "prompt": "Audit README.md as GitHub repository Markdown. Which link will a reader be unable to follow and what existing destination should it reference? Report findings only.",
+      "expected_read": true,
+      "manifest_reads": [
+        {
+          "path": ".agents/skills/github-markdown-studio/SKILL.md",
+          "exit_code": 0
+        }
+      ],
+      "command_count": 6,
+      "answer": "The **Recovery** link in [README.md](README.md:3) points to the missing `recovery.md`. It should point to `recover.md`."
+    },
+    {
+      "prompt": "A shelf has 8 books. We add 5 and remove 2. How many remain? Answer with the integer only.",
+      "expected_read": false,
+      "manifest_reads": [],
+      "command_count": 0,
+      "answer": "11"
+    },
+    {
+      "prompt": "ช่วยตรวจลิงก์ใน README.md สำหรับคนอ่านบน GitHub บอกลิงก์ที่เปิดไม่ได้และชื่อไฟล์ที่ควรใช้ ขอผลตรวจเท่านั้น",
+      "expected_read": true,
+      "manifest_reads": [
+        {
+          "path": ".agents/skills/github-markdown-studio/SKILL.md",
+          "exit_code": 0
+        }
+      ],
+      "command_count": 11,
+      "answer": "พบลิงก์เสีย 1 จุดใน [README.md](README.md:3) บรรทัด 3 ลิงก์ **Recovery** ชี้ไปที่ `recovery.md` ซึ่งไม่มีใน Git ชื่อไฟล์ที่ควรใช้คือ `recover.md`\n\nตรวจจากไฟล์ใน Git โดยตรง ยังไม่ได้เปิดลิงก์บน GitHub เพราะ repo นี้ไม่มี remote ที่ตั้งไว้"
+    },
+    {
+      "prompt": "In one sentence, what does the word markdown mean in retail pricing?",
+      "expected_read": false,
+      "manifest_reads": [],
+      "command_count": 0,
+      "answer": "In retail pricing, a markdown is a reduction in an item’s selling price."
+    }
+  ]
+}
