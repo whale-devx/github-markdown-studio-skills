@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="414" viewBox="0 0 640 414" role="img" aria-labelledby="title desc" xml:lang="ar">
+<title id="title">إعداد التقرير</title>
+<desc id="desc">احفظ التقرير ثم راجعه.: احفظ التقرير. استخدم ⁦--output⁩ لحفظ التقرير في الملف، ثم راجعه قبل النشر.; راجع الملف. تحقق من اسم الملف قبل إرساله.</desc>
+<rect width="640" height="414" rx="20" fill="#f6f8fa"/>
+<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<text x="600" y="53" fill="#182230" font-size="24" font-weight="700" text-anchor="start" direction="rtl">إعداد التقرير</text>
+<text x="600" y="86" fill="#475569" font-size="15" font-weight="400" text-anchor="start" direction="rtl">احفظ التقرير ثم راجعه.</text>
+<rect x="32" y="116" width="576" height="98" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+<circle cx="570" cy="154" r="18" fill="#0f766e"/>
+<text x="570" y="160" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">1</text>
+<text x="532" y="155" fill="#182230" font-size="20" font-weight="650" text-anchor="start" direction="rtl">احفظ التقرير</text>
+<text x="532" y="185" fill="#475569" font-size="14" font-weight="400" text-anchor="start" direction="rtl">استخدم ⁦--output⁩ لحفظ التقرير في الملف، ثم راجعه قبل النشر.</text>
+<path d="M320 217 v16 m-5 -5 5 5 5 -5" fill="none" stroke="#0f766e" stroke-width="2"/>
+<rect x="32" y="240" width="576" height="98" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+<circle cx="570" cy="278" r="18" fill="#0f766e"/>
+<text x="570" y="284" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">2</text>
+<text x="532" y="279" fill="#182230" font-size="20" font-weight="650" text-anchor="start" direction="rtl">راجع الملف</text>
+<text x="532" y="309" fill="#475569" font-size="14" font-weight="400" text-anchor="start" direction="rtl">تحقق من اسم الملف قبل إرساله.</text>
+</g>
+</svg>

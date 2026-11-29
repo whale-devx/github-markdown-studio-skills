@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "method": "deterministic-svg",
+  "ai_generated": false,
+  "source_spec_sha256": "0c0b8244fcaba3ed8be48ea97edfba60f0da8303b9e613aea7b79f17fde139e0",
+  "files": {
+    "report.ar.light.svg": "3ea944aa4fa2d3b2518d4774ac06fcc919a02169a22594b5185b5918859498ae",
+    "report.ar.dark.svg": "97dbe97a2867a0666f90081a4f917f4f53eaf353da2f0008b1fcaa1c459d236a"
+  },
+  "review": "Inspect text shaping, legibility and meaning in each locale; generation is not visual approval."
+}
