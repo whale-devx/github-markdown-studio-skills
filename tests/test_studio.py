@@ -150,6 +150,14 @@ class AuditTests(unittest.TestCase):
     def test_duplicate_slug_collision(self):
         self.assertNotIn("ANCHOR_REVIEW", self.codes(self.report("# X\n\n## X\n\n## X-1\n\n[Go](#x-1-1)")))
 
+    def test_duplicate_headings_skip_literal_suffixes_in_document_order(self):
+        headings = ["Check!", "Check-2", "Check", "Check!", "Check-1", "Check"]
+        anchors = ["check", "check-2", "check-1", "check-3", "check-1-1", "check-4"]
+        text = "\n\n".join([f"## {label}" for label in headings]
+                           + [f"[Jump](#{anchor})" for anchor in anchors])
+        self.assertNotIn("ANCHOR_REVIEW", self.codes(self.report(text)))
+        self.assertIn("ANCHOR_REVIEW", self.codes(self.report(text + "\n\n[Missing](#check-5)")))
+
     def test_explicit_named_anchor(self):
         self.assertNotIn("ANCHOR_REVIEW", self.codes(self.report('<a name="stable"></a>\n\n[Go](#stable)')))
 
