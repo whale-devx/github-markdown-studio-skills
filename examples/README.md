@@ -26,7 +26,7 @@ See also the [advanced-formatting showcase in English](advanced-formatting.en.md
 
 ## Reproduce the assets
 
-Both languages come from [one JSON specification](workflow.json). Both themes share geometry and text for that locale. The [asset manifest](assets/workflow.manifest.json) records the deterministic generation method and hashes; none of these examples are claimed as AI-generated.
+The [Simplified Chinese light](assets/workflow.zh-CN.light.svg) and [dark](assets/workflow.zh-CN.dark.svg) variants use the same four steps. All three languages come from [one JSON specification](workflow.json). Both themes share geometry and text for that locale. The [asset manifest](assets/workflow.manifest.json) records the deterministic generation method and hashes; none of these examples are claimed as AI-generated.
 
 From the repository root:
 

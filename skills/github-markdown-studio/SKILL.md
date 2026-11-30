@@ -110,6 +110,8 @@ When image generation is unavailable, explicitly report that limitation. Offer o
 
 The bundled [renderer](scripts/render_diagram.py) creates localized, paired SVG process diagrams offline. Its output is deterministic, not AI-generated. Review the resulting text and meaning before use.
 
+For a requested animated process diagram, set `"motion": "flow"` in the JSON specification. Each connector moves once in reading order. All steps remain visible, and readers who prefer reduced motion see the static diagram. Omit the field for static output.
+
 ### 7. Validate within the available capabilities
 
 Inspect bundled scripts before running them. Resolve script paths relative to the installed skill directory, not the target repository. The root argument is the target repository boundary. Install dependencies only when allowed by the host/user; a missing dependency is `blocked`, not `pass`.

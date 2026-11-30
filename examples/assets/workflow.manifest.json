@@ -2,12 +2,14 @@
   "version": 1,
   "method": "deterministic-svg",
   "ai_generated": false,
-  "source_spec_sha256": "fea8794fa55f80d14d1b8f135e01cf3980734a6d5c0d345d884bb55afd89b49e",
+  "source_spec_sha256": "5e0fa64d88e79504197172b9992de0e1a428d298bbc25a84be4d9b9882dfc2e1",
   "files": {
-    "workflow.en.light.svg": "1474ebaafb00691202057532e486a3e8dfa1da0958bf2b70010a8e684c57f421",
-    "workflow.en.dark.svg": "af3e8c06fc9f5007b8f151bcadf3bdead7368c89de4541f9641f7d33658bb69f",
-    "workflow.th.light.svg": "b02a434222e73f7ea1f246fc8c22c7443f5833e3b15d246cf708143161648399",
-    "workflow.th.dark.svg": "9c41c12a7e0b22af2d618df7015165bfba997a29e2e98b73c7eec87970c54cf9"
+    "workflow.en.light.svg": "b5cfea7fae0abab531a43997057893b2345aa34264d903dd5b14a19e4a2568e7",
+    "workflow.en.dark.svg": "828e471e1f5ea38b5497fd424ca438127eb5dfdc0402e6d72952c1bb9b5accaa",
+    "workflow.th.light.svg": "8b609267d3f210792e50eb5335b0d34891f6535fb42c59f62d0b25a49eb58fb8",
+    "workflow.th.dark.svg": "8c367b8f9ba1664279581651784b9eb0f7004b6dce00e2d50c8c010bd42bc758",
+    "workflow.zh-CN.light.svg": "d777467cdc3ef61fe08b22dff2b3d13e6d813d4f7828c1d11c2b81aeac518141",
+    "workflow.zh-CN.dark.svg": "15fee2236ec367b6d74d4f143d4dce403917bb106a59b75bb80517a66c634646"
   },
   "review": "Inspect text shaping, legibility and meaning in each locale; generation is not visual approval."
 }

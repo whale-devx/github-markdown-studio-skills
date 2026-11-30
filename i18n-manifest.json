@@ -15,7 +15,7 @@
       "target": "README.zh-CN.md",
       "language": "zh-CN",
       "source_sha256": "9ecdc1b55c32937b4df66590a12a148e7f4de5df002ea26386898a5fc8d90909",
-      "target_sha256": "d3aff4120cec79021e85db43700ad4da51fc6c1912d967955ef54a603ad045a6"
+      "target_sha256": "9740910c48c03790b61f9ff80980ac067c79e0becd002a6270e422009061937d"
     },
     {
       "source": "examples/advanced-formatting.en.md",

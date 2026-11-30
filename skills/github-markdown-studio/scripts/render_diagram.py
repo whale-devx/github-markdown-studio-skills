@@ -21,6 +21,12 @@ PALETTES = {
 }
 LANGUAGE = re.compile(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*\Z")
 REMOVE_DIRECTION_ISOLATES = str.maketrans("", "", "\u2066\u2067\u2068\u2069")
+FLOW_STYLE = """<style>
+@media (prefers-reduced-motion: no-preference) {
+  .flow-arrow { animation: follow-step 500ms ease-in-out var(--delay) 1; }
+  @keyframes follow-step { 50% { transform: translateY(3px); stroke-width: 3; } }
+}
+</style>"""
 
 
 def display_width(text: str) -> int:
@@ -45,6 +51,9 @@ def build_assets(spec: dict) -> dict[str, str]:
     if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) or len(name) > 64:
         raise ValueError("name must be a short lowercase, hyphenated filename stem")
     locales = spec.get("locales")
+    motion = spec.get("motion", "none")
+    if motion not in ("none", "flow"):
+        raise ValueError("motion must be none or flow")
     if not isinstance(locales, dict) or not 1 <= len(locales) <= 30:
         raise ValueError("Provide 1-30 locales")
     assets: dict[str, str] = {}
@@ -77,11 +86,15 @@ def build_assets(spec: dict) -> dict[str, str]:
                 f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="{height}" viewBox="0 0 640 {height}" role="img" aria-labelledby="title desc" xml:lang="{language}">',
                 f'<title id="title">{escape(title)}</title>',
                 f'<desc id="desc">{escape(summary + ": " + "; ".join(a + ". " + b for a, b in normalized))}</desc>',
+            ]
+            if motion == "flow":
+                parts.append(FLOW_STYLE)
+            parts.extend([
                 f'<rect width="640" height="{height}" rx="20" fill="{palette["background"]}"/>',
                 '<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">',
                 text(600 if direction == "rtl" else 40, 53, 24, title, palette["text"], 700),
                 text(600 if direction == "rtl" else 40, 86, 15, summary, palette["muted"]),
-            ]
+            ])
             for index, (heading, detail) in enumerate(normalized):
                 y = 116 + index * 124
                 circle_x = 570 if direction == "rtl" else 70
@@ -93,7 +106,8 @@ def build_assets(spec: dict) -> dict[str, str]:
                     text(x, y + 69, 14, detail, palette["muted"]),
                 ])
                 if index < len(normalized) - 1:
-                    parts.append(f'<path d="M320 {y + 101} v16 m-5 -5 5 5 5 -5" fill="none" stroke="{palette["accent"]}" stroke-width="2"/>')
+                    timing = f' class="flow-arrow" style="--delay: {index * 350}ms"' if motion == "flow" else ""
+                    parts.append(f'<path{timing} d="M320 {y + 101} v16 m-5 -5 5 5 5 -5" fill="none" stroke="{palette["accent"]}" stroke-width="2"/>')
             parts.extend(['</g>', '</svg>'])
             assets[f"{name}.{language}.{theme}.svg"] = "\n".join(parts) + "\n"
     metadata = {

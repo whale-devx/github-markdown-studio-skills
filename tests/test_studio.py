@@ -289,16 +289,16 @@ class RenderTests(unittest.TestCase):
     def setUp(self):
         self.spec = json.loads((ROOT / "examples/workflow.json").read_text(encoding="utf-8"))
 
-    def test_four_svg_variants(self):
+    def test_six_svg_variants(self):
         assets = render.build_assets(self.spec)
-        self.assertEqual(sum(name.endswith(".svg") for name in assets), 4)
+        self.assertEqual(sum(name.endswith(".svg") for name in assets), 6)
         for name, content in assets.items():
             if name.endswith(".svg"):
                 self.assertTrue(ET.fromstring(content).tag.endswith("svg"))
 
     def test_theme_geometry_and_text_match(self):
         assets = render.build_assets(self.spec)
-        for language in ("en", "th"):
+        for language in ("en", "th", "zh-CN"):
             roots = [ET.fromstring(assets[f"workflow.{language}.{theme}.svg"]) for theme in ("light", "dark")]
             def geometry(root):
                 return [(element.tag, {key: value for key, value in element.attrib.items() if key not in {"fill", "stroke"}}, element.text) for element in root.iter()]
@@ -321,6 +321,22 @@ class RenderTests(unittest.TestCase):
 
     def test_deterministic(self):
         self.assertEqual(render.build_assets(self.spec), render.build_assets(self.spec))
+
+    def test_flow_motion_only_decorates_connectors_in_step_order(self):
+        animated = render.build_assets(dict(self.spec, motion="flow"))
+        for name, content in animated.items():
+            if name.endswith(".svg"):
+                root = ET.fromstring(content)
+                arrows = root.findall(".//{*}path[@class='flow-arrow']")
+                self.assertEqual([arrow.get("style") for arrow in arrows],
+                                 [f"--delay: {i * 350}ms" for i in range(3)])
+                self.assertIn("prefers-reduced-motion: no-preference", root.find("{*}style").text)
+        self.spec.pop("motion", None)
+        static = render.build_assets(self.spec)["workflow.en.light.svg"]
+        self.assertNotIn("<style>", static)
+        self.assertEqual(static, render.build_assets(dict(self.spec, motion="none"))["workflow.en.light.svg"])
+        with self.assertRaisesRegex(ValueError, "motion"):
+            render.build_assets(dict(self.spec, motion="loop"))
 
     def test_xml_escaping(self):
         self.spec["locales"]["en"]["title"] = "A < B & C"
