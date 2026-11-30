@@ -37,3 +37,13 @@ Consider a README with installation commands and a worked example showing how to
 Respect canonical pages, existing document IDs and stable links. When splitting a long file, update inbound and outbound paths within the authorized scope. Report references outside the scope rather than silently rewriting unrelated files. A source path is evidence only after reading its relevant content.
 
 Do not measure writing quality with word count or an English readability formula alone. Thai, CJK and right-to-left scripts require language-aware review. Ask whether a reader can find the answer, perform the task, and distinguish fact from proposal.
+
+## Multilingual README with motion
+
+For an English landing page with Thai and Simplified Chinese editions, keep `README.md` in English. Put text links to all three editions directly below the title on every page. Reuse existing locale filenames. For a new set, use `README.th.md` and `README.zh-CN.md`.
+
+Give readers one concrete example before the longer feature list. For a skill, show the original request and the artifact it returns. Place the first usable install or invocation nearby. Keep commands identical across editions, and translate the surrounding explanation, visual labels and alt text.
+
+When motion is requested, choose a transition that explains the example, such as a line connecting a request, a clarifying question and the resulting prompt. Store the animation as a repository image. Keep every step visible in a static frame. Use a short animation that finishes on its own, and disable it with `prefers-reduced-motion` for an animated SVG. Confirm each GitHub-rendered page loads the intended image and test the reduced-motion setting in a browser.
+
+The [English, Thai and Simplified Chinese Prompter READMEs](https://github.com/whale-devx/prompter-skills/tree/f43ffa850ecd04464caccea650ab39643d843234) show one implementation with a localized dialogue and a single-pass line animation.
