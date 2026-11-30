@@ -22,6 +22,14 @@
 
 Paid external APIs, credential setup, and uploads of private material require authorization. A generated image is not automatically safe to publish: inspect private information, ownership and factual implications.
 
+## Check embedded labels at reading size
+
+Open the README at a narrow viewport and measure the displayed image width inside the article. At normal zoom, read the smallest meaningful label and follow the arrows. A diagram can fit horizontally while its labels shrink beyond recognition.
+
+For an SVG scaled uniformly without inner transforms, multiply the label's font size in viewBox units by the displayed image width divided by the viewBox width. For example, a 17-unit label on an 800-unit canvas occupies about 6.9 CSS pixels when GitHub displays the image at 324 pixels. For transformed labels, measure their rendered bounds in the browser. For raster artwork, inspect the embedded image at its actual size.
+
+If a label is hard to read, cut unused space, stack the steps, or move supporting detail into adjacent Markdown. Inspect each localized version for clipped glyphs and overlapping labels after the change. Record the viewport, displayed width, locale and any remaining reading difficulty. If a browser is unavailable, report the visual check as not run.
+
 ## Capability-aware fallback
 
 No image tool means no claim of AI image generation. Return the brief and say generation is blocked, or create an accurately labeled deterministic diagram when that serves the task. Do not silently replace an explicit AI-image request with an SVG and declare it complete.

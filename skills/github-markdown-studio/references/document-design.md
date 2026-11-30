@@ -73,4 +73,4 @@ On the Thai and Chinese pages, make the current language plain or bold text and 
 </picture>
 ```
 
-Use `workflow.th` and `workflow.zh-CN` as the filename prefixes in the other two pages and translate the alt text. When changing the diagram, review all six outputs before updating the README.
+Use `workflow.th` and `workflow.zh-CN` as the filename prefixes in the other two pages and translate the alt text. When changing the diagram, review all six outputs before updating the README. Check the [embedded labels at reading size](visual-explanations.md#check-embedded-labels-at-reading-size) in each language.
