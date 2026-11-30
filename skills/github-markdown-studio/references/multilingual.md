@@ -4,7 +4,7 @@
 
 Read existing locale conventions. Define the canonical source only when the repository lacks one; do not assume the chat language is the source. Translate only the requested languages and paths. Use language labels such as English, ไทย, 日本語, العربية, not flags.
 
-The starter repository demonstrates English and Thai. Other languages can use the same workflow and locale schema, but their linguistic quality, glyph coverage, line breaking and reading order still require review. Do not advertise all languages as tested.
+The bundled README workflow starter includes English, Thai and Simplified Chinese. Other languages can use the same workflow and locale schema, but their linguistic quality, glyph coverage, line breaking and reading order still require review. Do not advertise all languages as tested.
 
 For a few introductory pages, `README.md` and `README.th.md` are sufficient. For a larger corpus, retain the existing layout or use linked locale directories. Do not migrate a working structure just to match this example. Language selection is explicit navigation; GitHub Markdown does not automatically translate the page.
 
@@ -37,6 +37,8 @@ selectors, external language sites and the rendered placement separately.
 Use a single canonical diagram topology and translate labels into locale-specific assets. Keep theme variants derived from that locale's same layout. Prefer short labels and a text explanation outside the image. For RTL, inspect text direction, numbering, arrows, mixed Latin identifiers and alignment. Do not mirror a causal flow without checking its meaning.
 
 The bundled SVG renderer accepts locale tags and an explicit `ltr` or `rtl` direction, but it is a fixed process-card layout, not a universal typography engine. It rejects long labels rather than silently clipping them. Browser/font review is still necessary.
+
+Use one spelling for each locale tag throughout the diagram specification. For example, entries for both `zh-CN` and `zh-cn` refer to the same locale and the renderer rejects the specification before writing files.
 
 In an RTL label, isolate a left-to-right command-line option so its leading
 hyphens stay on the left. Write the Unicode escapes directly in the diagram
