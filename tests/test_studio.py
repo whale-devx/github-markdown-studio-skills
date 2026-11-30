@@ -363,6 +363,25 @@ class RenderTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             render.build_assets(self.spec)
 
+    def test_cli_rejects_duplicate_locales_before_writing(self):
+        content = json.dumps(self.spec["locales"]["zh-CN"])
+        for duplicate, diagnostic in [("zh-cn", "Repeated locale tag"), ("zh-CN", "Repeated JSON key")]:
+            with self.subTest(duplicate=duplicate), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                spec = root / "diagram.json"
+                spec.write_text('{"version":1,"name":"workflow","locales":{"zh-CN":'
+                                + content + ',"' + duplicate + '":' + content + '}}', encoding="utf-8")
+                output = root / "assets"
+                output.mkdir()
+                previous = output / "workflow.zh-CN.light.svg"
+                previous.write_bytes(b"previous diagram")
+                result = subprocess.run([sys.executable, str(SCRIPTS / "render_diagram.py"), str(spec),
+                                         "--output", str(output), "--force"], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(diagnostic, result.stderr)
+                self.assertEqual(list(output.iterdir()), [previous])
+                self.assertEqual(previous.read_bytes(), b"previous diagram")
+
     def test_locale_topology_count_consistent(self):
         self.spec["locales"]["th"]["steps"].pop()
         with self.assertRaises(ValueError):

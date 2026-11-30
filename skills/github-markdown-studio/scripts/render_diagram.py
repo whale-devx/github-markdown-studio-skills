@@ -44,6 +44,15 @@ def label(value: object, maximum: int, name: str) -> str:
     return text.strip()
 
 
+def unique_object(pairs: list[tuple[str, object]]) -> dict:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Repeated JSON key: {key}")
+        result[key] = value
+    return result
+
+
 def build_assets(spec: dict) -> dict[str, str]:
     if not isinstance(spec, dict) or spec.get("version") != 1:
         raise ValueError("Expected a version 1 diagram specification")
@@ -57,10 +66,14 @@ def build_assets(spec: dict) -> dict[str, str]:
     if not isinstance(locales, dict) or not 1 <= len(locales) <= 30:
         raise ValueError("Provide 1-30 locales")
     assets: dict[str, str] = {}
+    seen_locales = set()
     step_count = None
     for language, content in locales.items():
         if not LANGUAGE.fullmatch(language) or not isinstance(content, dict):
             raise ValueError("Invalid locale tag or content")
+        if language.lower() in seen_locales:
+            raise ValueError(f"Repeated locale tag: {language} (locale tags are case-insensitive)")
+        seen_locales.add(language.lower())
         direction = content.get("direction", "ltr")
         if direction not in {"ltr", "rtl"}:
             raise ValueError("direction must be ltr or rtl")
@@ -146,7 +159,7 @@ def main() -> int:
     try:
         if args.spec.stat().st_size > 256 * 1024:
             raise ValueError("Specification must not exceed 256 KiB")
-        assets = build_assets(json.loads(args.spec.read_text(encoding="utf-8")))
+        assets = build_assets(json.loads(args.spec.read_text(encoding="utf-8"), object_pairs_hook=unique_object))
         write_assets(args.output, assets, args.force)
     except (ValueError, OSError, TypeError) as exc:
         parser.exit(2, f"render_diagram: {exc}\n")
