@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="662" viewBox="0 0 640 662" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">让读者看懂并用好文档</title>
+<desc id="desc">从原始资料出发，为具体的读者和任务编写文档。: 理解原始资料. 阅读代码，明确文档用途和读者。; 选择图示. 根据步骤选择文字、图表或插画。; 适配主题与语言. 在不同语言和明暗主题中保留原意和布局。; 核对结果. 记录实际验证的内容和仍待测试的部分。</desc>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .flow-arrow { animation: follow-step 500ms ease-in-out var(--delay) 1; }
+  @keyframes follow-step { 50% { transform: translateY(3px); stroke-width: 3; } }
+}
+</style>
+<rect width="640" height="662" rx="20" fill="#0d1117"/>
+<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<text x="40" y="53" fill="#f0f6fc" font-size="24" font-weight="700" text-anchor="start" direction="ltr">让读者看懂并用好文档</text>
+<text x="40" y="86" fill="#b7c4d5" font-size="15" font-weight="400" text-anchor="start" direction="ltr">从原始资料出发，为具体的读者和任务编写文档。</text>
+<rect x="32" y="116" width="576" height="98" rx="14" fill="#161b22" stroke="#39495c"/>
+<circle cx="70" cy="154" r="18" fill="#5eead4"/>
+<text x="70" y="160" text-anchor="middle" fill="#161b22" font-size="16" font-weight="700">1</text>
+<text x="108" y="155" fill="#f0f6fc" font-size="20" font-weight="650" text-anchor="start" direction="ltr">理解原始资料</text>
+<text x="108" y="185" fill="#b7c4d5" font-size="14" font-weight="400" text-anchor="start" direction="ltr">阅读代码，明确文档用途和读者。</text>
+<path class="flow-arrow" style="--delay: 0ms" d="M320 217 v16 m-5 -5 5 5 5 -5" fill="none" stroke="#5eead4" stroke-width="2"/>
+<rect x="32" y="240" width="576" height="98" rx="14" fill="#161b22" stroke="#39495c"/>
+<circle cx="70" cy="278" r="18" fill="#5eead4"/>
+<text x="70" y="284" text-anchor="middle" fill="#161b22" font-size="16" font-weight="700">2</text>
+<text x="108" y="279" fill="#f0f6fc" font-size="20" font-weight="650" text-anchor="start" direction="ltr">选择图示</text>
+<text x="108" y="309" fill="#b7c4d5" font-size="14" font-weight="400" text-anchor="start" direction="ltr">根据步骤选择文字、图表或插画。</text>
+<path class="flow-arrow" style="--delay: 350ms" d="M320 341 v16 m-5 -5 5 5 5 -5" fill="none" stroke="#5eead4" stroke-width="2"/>
+<rect x="32" y="364" width="576" height="98" rx="14" fill="#161b22" stroke="#39495c"/>
+<circle cx="70" cy="402" r="18" fill="#5eead4"/>
+<text x="70" y="408" text-anchor="middle" fill="#161b22" font-size="16" font-weight="700">3</text>
+<text x="108" y="403" fill="#f0f6fc" font-size="20" font-weight="650" text-anchor="start" direction="ltr">适配主题与语言</text>
+<text x="108" y="433" fill="#b7c4d5" font-size="14" font-weight="400" text-anchor="start" direction="ltr">在不同语言和明暗主题中保留原意和布局。</text>
+<path class="flow-arrow" style="--delay: 700ms" d="M320 465 v16 m-5 -5 5 5 5 -5" fill="none" stroke="#5eead4" stroke-width="2"/>
+<rect x="32" y="488" width="576" height="98" rx="14" fill="#161b22" stroke="#39495c"/>
+<circle cx="70" cy="526" r="18" fill="#5eead4"/>
+<text x="70" y="532" text-anchor="middle" fill="#161b22" font-size="16" font-weight="700">4</text>
+<text x="108" y="527" fill="#f0f6fc" font-size="20" font-weight="650" text-anchor="start" direction="ltr">核对结果</text>
+<text x="108" y="557" fill="#b7c4d5" font-size="14" font-weight="400" text-anchor="start" direction="ltr">记录实际验证的内容和仍待测试的部分。</text>
+</g>
+</svg>

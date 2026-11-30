@@ -54,6 +54,12 @@ python skills/github-markdown-studio/scripts/capability_plan.py --input examples
 
 格式指南涵盖表格、折叠区块、代码块、图示、数学公式、自动链接、附件、任务列表、代码永久链接和工作流关键词。图示示例包括 Mermaid、GeoJSON、TopoJSON 和 ASCII STL。审查器用 `--surface` 和 `--pr-target` 区分仓库文件与会话中的文本。[格式指南](skills/github-markdown-studio/references/advanced-formatting.md) · [英文示例](examples/advanced-formatting.en.md) · [泰文示例](examples/advanced-formatting.th.md) · [验证范围](skills/github-markdown-studio/assets/formatting-coverage.json)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="examples/assets/workflow.zh-CN.dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="examples/assets/workflow.zh-CN.light.svg">
+  <img src="examples/assets/workflow.zh-CN.light.svg" alt="理解原始资料、选择图示、适配主题与语言，再核对结果。" width="640">
+</picture>
+
 先查看源文档和读者任务，再选择图示、调整主题和语言，最后记录验证结果。可查看使用同一流程生成的明暗主题图。[图示示例](examples/README.md) · [图示源数据](examples/workflow.json)
 
 ## 离线工具
