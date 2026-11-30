@@ -36,6 +36,19 @@ class ExternalLinkTests(unittest.TestCase):
         self.assertEqual(len(report["omitted_locations"]), 2)
         self.assertNotIn("private", json.dumps(report))
 
+    def test_reference_uses_point_to_the_shared_definition(self):
+        (self.root / "refs.md").write_text(
+            "---\ntitle: Guide\n---\n[First][page]\n\n[Second][page] and [hidden][query]\n\n"
+            f"[page]: {self.page}#section\n[query]: https://example.org/?q=private\n",
+            encoding="utf-8",
+        )
+        report = links.report(self.root, ["refs.md"], [], self.curl)
+        page, = report["pages"]
+        self.assertEqual([(loc["line"], loc["definition_line"]) for loc in page["locations"]],
+                         [(4, 8), (6, 8)])
+        self.assertEqual(report["omitted_locations"], [{"path": "refs.md", "line": 6, "definition_line": 9}])
+        self.assertNotIn("private", json.dumps(report))
+
     def test_invalid_selection_or_partial_scope_aborts_before_first_request(self):
         with patch("external_links.check", side_effect=AssertionError):
             with self.assertRaisesRegex(ValueError, "exact page"):

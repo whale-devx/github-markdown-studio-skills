@@ -258,7 +258,10 @@ class Auditor:
                 else:
                     self.external_links += 1
                     if self.external_references is not None:
-                        self.external_references.append((source.relative_to(self.root).as_posix(), use_line, url))
+                        location = {"path": source.relative_to(self.root).as_posix(), "line": use_line}
+                        if definition_line is not None:
+                            location["definition_line"] = definition_line
+                        self.external_references.append((location, url))
                 return
             raw = unquote(parsed.path)
             if "\x00" in raw or "\\" in raw:
