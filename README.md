@@ -1,10 +1,10 @@
 # GitHub Markdown Studio
 
-**One skill. Every Markdown document. Evidence first.**
+**English** · [ไทย](README.th.md) · [简体中文](README.zh-CN.md)
 
-English · [ไทย](README.th.md)
+Write a guide, audit a README or bring a translation back in sync with its source. GitHub Markdown Studio helps contributors choose examples and diagrams that make the next step clear.
 
-Create, improve, audit and synchronize GitHub documentation—not just READMEs. Make guides, architecture notes, references and runbooks easier to understand with appropriate visuals, matching light/dark assets, and deliberate multilingual workflows.
+![Markdown source on the left becomes a formatted heading, list and link on the right.](examples/assets/markdown-preview.svg)
 
 > [!IMPORTANT]
 > **This is an evolving implementation, not a benchmark winner or a universal agent certification.** The skill supplies agent instructions and tested offline helpers. AI illustration generation requires an image tool from the host agent; the bundled SVG generator is deterministic, not AI-generated imagery.
