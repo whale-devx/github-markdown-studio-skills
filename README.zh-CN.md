@@ -4,7 +4,7 @@
 
 把仓库中的 Markdown 写成读者能照着操作的文档。这个技能可以编写新手指南、审查 README、整理运维手册，并在原文变动后找出需要同步的译文。
 
-![左边的 Markdown 标题、列表和链接在右边显示为排版后的文档。](examples/assets/markdown-preview.svg)
+![左边的 Markdown 标题、列表和链接在右边显示为排版后的文档。](examples/assets/markdown-preview.zh-CN.svg)
 
 ## 安装并试用
 
