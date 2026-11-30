@@ -42,6 +42,14 @@ python <skill-dir>/scripts/render_diagram.py diagram.json --output docs/assets
 
 Existing generated files are protected unless `--force` is supplied. Symlink destinations are rejected even with `--force`. The palette changes, but layout and semantics remain the same. Inspect the generated SVGs before committing them.
 
+With Chrome and Python Playwright available, check whether labels in the generated variants fit their canvas and step cards:
+
+```bash
+python <skill-dir>/scripts/check_diagram_layout.py diagram.json
+```
+
+The checker measures each SVG with the fonts available on that machine. It lists offending labels by filename and exits with status 1 for overflow or a collision with a number badge. Shorten the affected label and rerun. Check reading size separately at the intended embed width.
+
 ## Prompt pattern
 
 Explain [verified concept] to [audience] through [specific visual relationship]. Use the supplied brand/composition reference unchanged. Use [light/dark] surfaces with clear contrast. Keep identical objects, counts, positions and causal direction across variants. Do not add UI, product claims, statistics, commands or text not in the brief. Keep text outside the illustration where possible. Deliver an image whose explanation can also be expressed in one concise caption.
