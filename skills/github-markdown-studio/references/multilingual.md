@@ -29,7 +29,10 @@ inline block containing a link with a declared label. Keep the selector together
 that block and link each other language to its page in the same translation group.
 The active language can be plain text. A missing label or a label pointing to a
 different page produces `TRANSLATION_NAVIGATION`, even when that file exists.
-This check supports repository-local Markdown and reference links. Review HTML
+This check supports repository-local Markdown and reference links, including
+linked image badges whose alt text names the language. For example,
+`[![ไทย](assets/th.svg)](README.th.md)` uses the Thai label for the destination
+check. Keep the alt text meaningful when the badge image is unavailable. Review HTML
 selectors, external language sites and the rendered placement separately.
 
 ## Visual localization

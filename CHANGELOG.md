@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Check language-switch destinations on linked Markdown image badges using their alt text.
+
 - Preserve localized paths and agent names in JSON reports on legacy console encodings.
 
 - Count visible text when checking SVG label widths so RTL labels can isolate command-line flags at the column limit.

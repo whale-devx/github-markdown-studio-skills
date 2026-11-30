@@ -345,6 +345,8 @@ class Auditor:
                         href = None
                     elif href is not None and child.type in {"text", "code_inline"}:
                         label.append(child.content)
+                    elif href is not None and child.type == "image":
+                        label.append(PARSER.renderer.renderInlineAsText(child.children or [], PARSER.options, {}))
                 if not links:
                     continue
                 for name, href in links:
