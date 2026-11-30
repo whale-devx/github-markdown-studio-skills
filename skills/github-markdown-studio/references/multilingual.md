@@ -25,11 +25,11 @@ Never refresh hashes just to make a check green. Review the source diff, update 
 For pages with a Markdown language selector, set `source_language` and add
 `"navigation_labels": {"en": "English", "th": "ไทย", "zh-CN": "简体中文"}` to the manifest.
 Use the exact visible labels from your project. On each page the audit reads the first
-inline block containing a link with a declared label. Keep the selector together in
+inline or HTML block containing a link with a declared label. Keep the selector together in
 that block and link each other language to its page in the same translation group.
 The active language can be plain text. A missing label or a label pointing to a
 different page produces `TRANSLATION_NAVIGATION`, even when that file exists.
-This check supports repository-local Markdown and reference links, including
+This check supports repository-local Markdown links, reference links and HTML anchors, including
 linked image badges whose alt text names the language. For example,
 `[![ไทย](assets/th.svg)](README.th.md)` uses the Thai label for the destination
 check. Keep the alt text meaningful when the badge image is unavailable. Review HTML

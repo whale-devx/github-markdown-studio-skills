@@ -119,6 +119,33 @@ def heading_ids(tokens: list) -> set[str]:
     return used
 
 
+class SelectorLinks(HTMLParser):
+    """Extract anchor labels, including nested formatting and badge alternatives."""
+
+    def __init__(self):
+        super().__init__()
+        self.href = None
+        self.label = []
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "a":
+            self.href = values.get("href")
+            self.label = []
+        elif tag == "img" and self.href is not None:
+            self.label.append(values.get("alt") or "")
+
+    def handle_data(self, data):
+        if self.href is not None:
+            self.label.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.href is not None:
+            self.links.append(("".join(self.label).strip(), self.href))
+            self.href = None
+
+
 class HTMLChecks(HTMLParser):
     """Inspect HTML tokens only; never interpret comments or code examples."""
     def __init__(self, add, references):
@@ -331,22 +358,14 @@ class Auditor:
             tokens, _ = self.load(page)
             found = set()
             for token in tokens:
-                links = []
-                label = []
-                href = None
-                for child in token.children or []:
-                    if child.type == "link_open":
-                        href = child.attrGet("href")
-                        label = []
-                    elif child.type == "link_close":
-                        name = "".join(label).strip()
-                        if name in pages and href is not None:
-                            links.append((name, href))
-                        href = None
-                    elif href is not None and child.type in {"text", "code_inline"}:
-                        label.append(child.content)
-                    elif href is not None and child.type == "image":
-                        label.append(PARSER.renderer.renderInlineAsText(child.children or [], PARSER.options, {}))
+                if token.type not in {"inline", "html_block"}:
+                    continue
+                selector = SelectorLinks()
+                markup = (token.content if token.type == "html_block" else
+                          PARSER.renderer.renderInline(token.children or [], PARSER.options, {}))
+                selector.feed(markup)
+                selector.close()
+                links = [(name, href) for name, href in selector.links if name in pages]
                 if not links:
                     continue
                 for name, href in links:
@@ -358,7 +377,7 @@ class Auditor:
                     except (ValueError, OSError):
                         pass
                     if destination != pages[name]:
-                        self.add(page, "warning", "TRANSLATION_NAVIGATION", token.map[0] + 1,
+                        self.add(page, "warning", "TRANSLATION_NAVIGATION", token.map[0] + 1 if token.map else 1,
                                  f"Language link {name!r} should point to {pages[name].relative_to(self.root).as_posix()}.")
                     found.add(name)
                 break

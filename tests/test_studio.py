@@ -246,6 +246,15 @@ class AuditTests(unittest.TestCase):
             report = audit.Auditor(self.root).run([], "i18n.json")
             return [f for f in report["findings"] if f["code"] == "TRANSLATION_NAVIGATION"]
         self.assertEqual(navigation(), [])
+        html = ('<p align="center"><a href="../README.md"><strong>English</strong></a> · ไทย · '
+                '<a href="../zh.md"><img alt="简体中文" src="../badge.svg"></a></p>')
+        self.put("docs/th.md", html)
+        self.assertEqual(navigation(), [])
+        self.put("docs/th.md", html.replace('href="../zh.md"', 'href="../README.md"'))
+        self.assertEqual(len(navigation()), 1)
+        self.assertIn("简体中文", navigation()[0]["message"])
+        self.put("docs/th.md", 'ไทย · <a href="../README.md">English</a> · [简体中文](../zh.md)')
+        self.assertEqual(navigation(), [])
         self.put("docs/th.md", "ภาษาไทย")
         self.assertEqual(len(navigation()), 2)
         self.put("badge.svg", '<svg xmlns="http://www.w3.org/2000/svg"/>')
