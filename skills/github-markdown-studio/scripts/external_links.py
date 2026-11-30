@@ -38,8 +38,7 @@ def inventory(root, paths):
                                         for f in audit["findings"]):
         raise ValueError("Select readable Markdown files or directories inside the repository")
     pages, omitted = {}, []
-    for path, line, raw in refs:
-        location = {"path": path, "line": line}
+    for location, raw in refs:
         page = page_url(raw)
         if page is None:
             omitted.append(location)

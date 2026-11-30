@@ -300,6 +300,10 @@ the rendered images were 304 pixels wide. Visual inspection found the single ora
 tab at the right edge in both. Independent reader comprehension and native translation
 review remain open.
 
+## Repairing a shared external link definition
+
+A temporary guide used the same reference on lines 1 and 3. Its definition on line 5 pointed to a missing README at repository revision `958b1eab086c2c02a4b73b1c27692abeb2ffd412`. The selected-page checker issued one HEAD request, returned HTTP 404 and exited 1. Both locations included `definition_line: 5`. Editing only that destination to the [README at the same revision](https://github.com/whale-devx/github-markdown-studio-skills/blob/958b1eab086c2c02a4b73b1c27692abeb2ffd412/README.md) yielded HTTP 200 and exit 0 for the same two references.
+
 ## Outstanding checks after the dated runs
 
 The Windows entries above cover installation, explicit host use and the four live diagram viewers in two themes. Project-only discovery, remote link availability, native review of additional languages and comparative agent benchmarks remain open.
