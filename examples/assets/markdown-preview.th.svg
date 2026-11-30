@@ -1,0 +1,21 @@
+<svg lang="th" xml:lang="th" xmlns="http://www.w3.org/2000/svg" width="800" height="164" viewBox="0 0 800 164" role="img" aria-labelledby="title">
+  <title id="title">จากต้นฉบับ Markdown สู่เอกสารที่จัดรูปแบบแล้ว</title>
+  <style>
+    .preview { animation: reveal 1.4s ease-out both }
+    @keyframes reveal { from { opacity: .35 } to { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) { .preview { animation: none } }
+  </style>
+  <rect width="800" height="164" rx="16" fill="#182436"/>
+  <rect x="42" y="20" width="282" height="124" rx="8" fill="#25374a"/>
+  <g fill="#b9ece2" font-family="monospace" font-size="20">
+    <text x="64" y="57"># เริ่มต้นใช้งาน</text><text x="64" y="87">- ติดตั้ง</text><text x="64" y="118">[คู่มือ](docs/)</text>
+  </g>
+  <path d="M350 82h85m-15-15 15 15-15 15" fill="none" stroke="#89cebf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="469" y="20" width="289" height="124" rx="8" fill="#f4f8f8"/>
+  <g class="preview" font-family="system-ui,sans-serif" fill="#183245">
+    <text x="493" y="58" font-size="25" font-weight="700">เริ่มต้นใช้งาน</text>
+    <path d="M493 68h234" stroke="#adc1ca"/>
+    <circle cx="499" cy="86" r="3"/><text x="515" y="92" font-size="17">ติดตั้ง</text>
+    <text x="493" y="122" font-size="17" fill="#155e77" text-decoration="underline">คู่มือ</text>
+  </g>
+</svg>

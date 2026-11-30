@@ -8,14 +8,14 @@
       "target": "README.th.md",
       "language": "th",
       "source_sha256": "9ecdc1b55c32937b4df66590a12a148e7f4de5df002ea26386898a5fc8d90909",
-      "target_sha256": "e9b3cdbb6e7b687e58c2aebeec4494be541a0a411e411366f43f38206a7fc681"
+      "target_sha256": "2c5d3d87548ad209cf7e49c326e11c1ba1eb0e38136e09f575c1ff174cdf3184"
     },
     {
       "source": "README.md",
       "target": "README.zh-CN.md",
       "language": "zh-CN",
       "source_sha256": "9ecdc1b55c32937b4df66590a12a148e7f4de5df002ea26386898a5fc8d90909",
-      "target_sha256": "9740910c48c03790b61f9ff80980ac067c79e0becd002a6270e422009061937d"
+      "target_sha256": "ac99111a5658e19b6d73828fac6fd060a3eb8891772d83c4fab40c0bbe5910fa"
     },
     {
       "source": "examples/advanced-formatting.en.md",
