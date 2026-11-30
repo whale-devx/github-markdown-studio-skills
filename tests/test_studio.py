@@ -271,6 +271,26 @@ class AuditTests(unittest.TestCase):
         self.assertIn("English", findings[0]["message"])
         self.assertIn("简体中文", findings[1]["message"])
 
+    def test_required_readme_locales_are_scoped_to_the_root_readme(self):
+        self.manifest()
+        p = self.root / "i18n-manifest.json"
+        data = json.loads(p.read_bytes())
+        data.update(source_language="en", navigation_labels={"en": "English", "th": "Thai", "zh-CN": "Chinese"})
+        guide = self.put("guide.md", "# Guide")
+        target = self.put("guide.zh-CN.md", "# Guide")
+        data["translations"].append({"source": "guide.md", "source_sha256": audit.digest(guide),
+                                     "target": "guide.zh-CN.md", "target_sha256": audit.digest(target),
+                                     "language": "zh-CN"})
+        def missing():
+            self.put(p.name, json.dumps(data))
+            report = audit.Auditor(self.root).run([], p.name)
+            return [f["message"] for f in report["findings"] if f["code"] == "TRANSLATION_COVERAGE"]
+        self.assertEqual(missing(), [])
+        data["require_all_readme_locales"] = True
+        self.assertEqual(missing(), ["Missing README.md translation entry for 'zh-CN'."])
+        data["translations"].clear()
+        self.assertEqual(len(missing()), 2)
+
     def test_translation_stale(self):
         self.assertIn("TRANSLATION_STALE", self.codes(self.manifest(stale=True)))
 

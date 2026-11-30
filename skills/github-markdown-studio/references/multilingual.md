@@ -26,6 +26,8 @@ Never refresh hashes just to make a check green. Review the source diff, update 
 
 For pages with a Markdown language selector, set `source_language` and add
 `"navigation_labels": {"en": "English", "th": "ไทย", "zh-CN": "简体中文"}` to the manifest.
+To require every declared language on the root README, set `require_all_readme_locales` to `true`. A missing translation entry for `README.md` produces `TRANSLATION_COVERAGE` even if another document exists in that language. Other documents may use a subset of the locales.
+
 Use the exact visible labels from your project. On each page the audit reads the first
 inline or HTML block containing a link with a declared label. Keep the selector together in
 that block and link each other language to its page in the same translation group.

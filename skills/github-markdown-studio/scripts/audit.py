@@ -411,6 +411,9 @@ class Auditor:
                         or not all(isinstance(v, str) and v and v == v.strip() for v in labels.values())
                         or len(set(labels.values())) != len(labels)):
                     raise ValueError("Navigation requires unique language labels and a source language")
+            require_readme = data.get("require_all_readme_locales", False)
+            if not isinstance(require_readme, bool) or (require_readme and labels is None):
+                raise ValueError("README locale coverage requires a boolean flag and navigation labels")
             for item in data["translations"]:
                 if not isinstance(item, dict) or not LOCALE.fullmatch(str(item.get("language", ""))):
                     raise ValueError("Invalid translation entry/language tag")
@@ -434,6 +437,13 @@ class Auditor:
                     return [(t.info, t.content) for t in tokens if t.type == "fence" and t.info.split(maxsplit=1)[0:1] not in [[], ["text"], ["plaintext"], ["mermaid"]]]
                 if code(source) != code(target):
                     self.add(target, "warning", "TRANSLATION_CODE", 1, "Executable/configuration examples differ from the source; review intentionally localized exceptions.")
+            if require_readme:
+                readme = self.root / "README.md"
+                translated = groups.get(readme, {})
+                for language, label in labels.items():
+                    if language != data["source_language"] and label not in translated:
+                        self.add(manifest, "error", "TRANSLATION_COVERAGE", 1,
+                                 f"Missing README.md translation entry for {language!r}.")
             for pages in groups.values():
                 self.check_locale_links(pages)
             return True
