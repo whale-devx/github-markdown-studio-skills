@@ -304,6 +304,17 @@ review remain open.
 
 A temporary guide used the same reference on lines 1 and 3. Its definition on line 5 pointed to a missing README at repository revision `958b1eab086c2c02a4b73b1c27692abeb2ffd412`. The selected-page checker issued one HEAD request, returned HTTP 404 and exited 1. Both locations included `definition_line: 5`. Editing only that destination to the [README at the same revision](https://github.com/whale-devx/github-markdown-studio-skills/blob/958b1eab086c2c02a4b73b1c27692abeb2ffd412/README.md) yielded HTTP 200 and exit 0 for the same two references.
 
+## Localized README pages on live GitHub (2026-12-01)
+
+At [revision 5239a1c](https://github.com/whale-devx/github-markdown-studio-skills/tree/5239a1c47b2b87738f7b7d938959ad42d10f91c9), Chrome loaded the English, Thai and Simplified Chinese README file pages in a signed-out session. Each language switcher linked to both other editions at the same revision. Each opening illustration decoded successfully and had nonempty alternative text.
+
+| Browser viewport | README article width | Opening illustration width | Horizontal article overflow |
+| --- | ---: | ---: | ---: |
+| 390 × 844 | 324 px | 324 px | 0 px |
+| 1280 × 844 | 925 px | 480 px | 0 px |
+
+To repeat, open each README file on GitHub, set the viewport in browser developer tools, then emulate light and dark color schemes. Check the computed color scheme on the root element, compare the illustration and article bounding rectangles, and compare the article's scroll width with its client width. All twelve combinations used the requested theme and kept the illustration within the article. This check covers file pages. Translation quality and reader comprehension still need independent review.
+
 ## Outstanding checks after the dated runs
 
 The Windows entries above cover installation, explicit host use and the four live diagram viewers in two themes. Project-only discovery, remote link availability, native review of additional languages and comparative agent benchmarks remain open.
