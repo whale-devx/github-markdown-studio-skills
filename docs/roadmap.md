@@ -44,7 +44,7 @@ See the [validation record](validation.md) for host versions, scope and reproduc
 ## Next validation work
 
 - [ ] Exercise actual skill installation and invocation in selected supported agents.
-- [ ] Verify rendered documents on GitHub in both themes and narrow layouts.
+- [ ] Verify rendered documents on GitHub in both themes and narrow layouts. The [three localized README file pages](validation.md#localized-readme-pages-on-live-github-2026-12-01) have been checked at two viewport widths in both themes.
 - [x] Run host image generation/editing end to end with a real image tool. [Bilingual notebook example](../examples/notebook-image.md)
 - [ ] Extend language review beyond English and Thai, including native RTL review.
 - [x] Add a [documented external-link checker](../skills/github-markdown-studio/references/verification.md#check-selected-external-pages) with an offline inventory and explicit per-page network access.
