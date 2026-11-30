@@ -12,7 +12,7 @@ For a few introductory pages, `README.md` and `README.th.md` are sufficient. For
 
 Translate explanations, captions, alt text and user-facing diagram labels. Preserve command names, flags, file paths, environment variables, API identifiers, frontmatter keys, versions and literals whose exact value matters. Localize code comments only when appropriate and review any difference in executable examples. Avoid translating a canonical `SKILL.md` into an incompatible machine contract.
 
-Keep a glossary of approved terms and non-translatable identifiers. Prefer natural domain language over literal word substitution. Check that warnings, defaults, constraints and feature maturity retain their original meaning.
+For an English README with Thai and Simplified Chinese editions, start with the [Thai glossary](../assets/glossary.en-th.json) and [Simplified Chinese glossary](../assets/glossary.en-zh-CN.json). Check the suggested terms against the repository’s vocabulary. For example, use 图示 for a diagram in the Chinese edition and preserve Mermaid when naming the renderer. Prefer natural domain language over literal word substitution. Check that warnings, defaults, constraints and feature maturity retain their original meaning.
 
 ## Drift manifest
 

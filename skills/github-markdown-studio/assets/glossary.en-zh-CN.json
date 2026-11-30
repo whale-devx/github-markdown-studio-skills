@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "source_language": "en",
+  "target_language": "zh-CN",
+  "terms": {
+    "source of truth": "权威来源",
+    "verification": "验证",
+    "fallback image": "备用图片",
+    "translation drift": "译文与原文不同步",
+    "diagram": "图示",
+    "illustration": "插画"
+  },
+  "preserve_literals": [
+    "GitHub",
+    "Markdown",
+    "Mermaid",
+    "SKILL.md",
+    "README.md",
+    "AGENTS.md",
+    "npx skills"
+  ]
+}
