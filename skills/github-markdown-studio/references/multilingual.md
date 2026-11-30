@@ -20,6 +20,8 @@ The optional root-relative manifest has version 1 and a translations array. Each
 
 A changed source produces `TRANSLATION_STALE`. A changed target produces `TRANSLATION_REVIEW`. Different fenced executable/configuration examples produce `TRANSLATION_CODE`. These are review signals; examples containing intentional localization may differ legitimately.
 
+Use each JSON field name once per object. If the audit reports a repeated key, reconcile its values before rerunning the check.
+
 Never refresh hashes just to make a check green. Review the source diff, update the target, verify navigation and examples, then record new hashes. For CI, `--strict` makes drift warnings fail the command. Audit mode never writes the manifest.
 
 For pages with a Markdown language selector, set `source_language` and add

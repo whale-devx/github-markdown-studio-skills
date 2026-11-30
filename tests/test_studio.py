@@ -282,6 +282,20 @@ class AuditTests(unittest.TestCase):
         self.put("README.th.md", "# เปลี่ยนแล้ว")
         self.assertIn("TRANSLATION_REVIEW", self.codes(audit.Auditor(self.root).run([], "i18n-manifest.json")))
 
+    def test_repeated_manifest_keys_cannot_hide_translations(self):
+        for contents, field in (
+            ('{"version":1,"translations":[{"target":"missing.md"}],"translations":[]}', "translations"),
+            ('{"version":1,"translations":[],"navigation_labels":{"th":"Thai","th":"ไทย"}}', "th"),
+            ('{"version":1,"translations":[{"target":"first.md","target":"second.md"}]}', "target"),
+        ):
+            with self.subTest(field=field):
+                self.put("i18n.json", contents)
+                report = audit.Auditor(self.root).run([], "i18n.json")
+                errors = [f for f in report["findings"] if f["code"] == "TRANSLATION_MANIFEST"]
+                self.assertEqual([f["severity"] for f in errors], ["error"])
+                self.assertIn(repr(field), errors[0]["message"])
+                self.assertEqual(report["verification"]["translation_hashes"], "incomplete")
+
     def test_translation_invalid_manifest(self):
         self.put("i18n-manifest.json", "[]")
         self.assertIn("TRANSLATION_MANIFEST", self.codes(audit.Auditor(self.root).run([], "i18n-manifest.json")))

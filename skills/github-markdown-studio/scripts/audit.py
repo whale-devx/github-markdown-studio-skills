@@ -61,6 +61,19 @@ def contained(root: Path, path: Path) -> Path:
     return resolved
 
 
+class DuplicateManifestKey(ValueError):
+    pass
+
+
+def manifest_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise DuplicateManifestKey(f"Repeated translation manifest key: {key!r}.")
+        obj[key] = value
+    return obj
+
+
 def read_text(path: Path) -> str:
     if not path.is_file() or path.stat().st_size > MAX_BYTES:
         raise ValueError("Expected a regular file no larger than 2 MiB")
@@ -385,10 +398,10 @@ class Auditor:
                 self.add(page, "warning", "TRANSLATION_NAVIGATION", 1,
                          f"Missing language link {missing!r} to {pages[missing].relative_to(self.root).as_posix()}.")
 
-    def check_translations(self, manifest: Path) -> None:
+    def check_translations(self, manifest: Path) -> bool:
         try:
             manifest = contained(self.root, manifest)
-            data = json.loads(read_text(manifest))
+            data = json.loads(read_text(manifest), object_pairs_hook=manifest_object)
             if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("translations"), list):
                 raise ValueError("Expected version 1 and a translations array")
             labels = data.get("navigation_labels")
@@ -423,8 +436,12 @@ class Auditor:
                     self.add(target, "warning", "TRANSLATION_CODE", 1, "Executable/configuration examples differ from the source; review intentionally localized exceptions.")
             for pages in groups.values():
                 self.check_locale_links(pages)
+            return True
+        except DuplicateManifestKey as exc:
+            self.add(manifest, "error", "TRANSLATION_MANIFEST", 1, str(exc))
         except (ValueError, OSError, UnicodeError, KeyError, TypeError, yaml.YAMLError) as exc:
             self.add(manifest, "error", "TRANSLATION_MANIFEST", 1, f"Invalid or unreadable translation manifest ({type(exc).__name__}).")
+        return False
 
     def run(self, scopes: list[str], manifest: str | None = None) -> dict:
         files: set[Path] = set()
@@ -449,15 +466,16 @@ class Auditor:
                 self.add(path, "warning", "UNSUPPORTED_DOCUMENT", 1, "Only .md and .markdown are parsed; MDX needs its own toolchain.")
             else:
                 self.check_document(path)
+        translation_status = "not-run"
         if manifest:
-            self.check_translations(self.root / manifest)
+            translation_status = "checked" if self.check_translations(self.root / manifest) else "incomplete"
         counts = {level: sum(f.severity == level for f in self.findings) for level in ("error", "warning")}
         return {
             "version": 1, "surface": self.surface, "pr_target": self.pr_target, "files_checked": self.checked, "counts": counts,
             "findings": [asdict(f) for f in self.findings],
             "verification": {
                 "local_static_checks": "fail" if counts["error"] else "pass",
-                "translation_hashes": "checked" if manifest else "not-run",
+                "translation_hashes": translation_status,
                 "translation_semantics": "not-run", "external_links": "not-run",
                 "github_render": "not-run", "visual_accessibility": "not-run",
                 "advanced_structure": "checked", "math_render": "not-run",
