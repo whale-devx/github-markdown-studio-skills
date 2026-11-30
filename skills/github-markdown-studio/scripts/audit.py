@@ -67,6 +67,13 @@ def read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8-sig")
 
 
+def local_destination(root: Path, source: Path, raw: str) -> Path:
+    if "\x00" in raw or "\\" in raw:
+        raise ValueError("Invalid local URL path")
+    base = root if raw.startswith("/") else source.parent
+    return contained(root, base / raw.lstrip("/")) if raw else source
+
+
 def digest(path: Path) -> str:
     # Hash bytes, not normalized text: a changed source always needs review.
     if not path.is_file() or path.stat().st_size > MAX_BYTES:
@@ -269,8 +276,7 @@ class Auditor:
             if self.surface != "repository":
                 self.add(source, "warning", "RELATIVE_SURFACE_REVIEW", line, "Relative URLs outside repository files need actual-surface review; local filesystem resolution is not equivalent.")
                 return
-            base = self.root if raw.startswith("/") else source.parent
-            target = contained(self.root, base / raw.lstrip("/")) if raw else source
+            target = local_destination(self.root, source, raw)
             if not target.exists():
                 self.add(source, "error", "BROKEN_LOCAL_LINK", line, f"Local target does not exist: {raw}")
             elif parsed.fragment and target.is_file() and target.suffix.lower() in {".md", ".markdown"}:
@@ -319,12 +325,58 @@ class Auditor:
         for reference in references:
             self.check_link(path, *reference)
 
+    def check_locale_links(self, pages: dict[str, Path]) -> None:
+        for active, page in pages.items():
+            expected = set(pages) - {active}
+            tokens, _ = self.load(page)
+            found = set()
+            for token in tokens:
+                links = []
+                label = []
+                href = None
+                for child in token.children or []:
+                    if child.type == "link_open":
+                        href = child.attrGet("href")
+                        label = []
+                    elif child.type == "link_close":
+                        name = "".join(label).strip()
+                        if name in pages and href is not None:
+                            links.append((name, href))
+                        href = None
+                    elif href is not None and child.type in {"text", "code_inline"}:
+                        label.append(child.content)
+                if not links:
+                    continue
+                for name, href in links:
+                    destination = None
+                    try:
+                        parsed = urlsplit(href)
+                        if not parsed.scheme and not parsed.netloc:
+                            destination = local_destination(self.root, page, unquote(parsed.path))
+                    except (ValueError, OSError):
+                        pass
+                    if destination != pages[name]:
+                        self.add(page, "warning", "TRANSLATION_NAVIGATION", token.map[0] + 1,
+                                 f"Language link {name!r} should point to {pages[name].relative_to(self.root).as_posix()}.")
+                    found.add(name)
+                break
+            for missing in sorted(expected - found):
+                self.add(page, "warning", "TRANSLATION_NAVIGATION", 1,
+                         f"Missing language link {missing!r} to {pages[missing].relative_to(self.root).as_posix()}.")
+
     def check_translations(self, manifest: Path) -> None:
         try:
             manifest = contained(self.root, manifest)
             data = json.loads(read_text(manifest))
             if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("translations"), list):
                 raise ValueError("Expected version 1 and a translations array")
+            labels = data.get("navigation_labels")
+            groups = {}
+            if labels is not None:
+                if (not isinstance(labels, dict) or data.get("source_language") not in labels
+                        or not all(isinstance(v, str) and v and v == v.strip() for v in labels.values())
+                        or len(set(labels.values())) != len(labels)):
+                    raise ValueError("Navigation requires unique language labels and a source language")
             for item in data["translations"]:
                 if not isinstance(item, dict) or not LOCALE.fullmatch(str(item.get("language", ""))):
                     raise ValueError("Invalid translation entry/language tag")
@@ -332,6 +384,12 @@ class Auditor:
                 target = contained(self.root, self.root / item["target"])
                 if source == target:
                     raise ValueError("Source and translation must be different files")
+                if labels is not None:
+                    pages = groups.setdefault(source, {labels[data["source_language"]]: source})
+                    label = labels[item["language"]]
+                    if label in pages or target in pages.values():
+                        raise ValueError("Repeated language or page in translation group")
+                    pages[label] = target
                 current_source, current_target = digest(source), digest(target)
                 if current_source != item.get("source_sha256"):
                     self.add(target, "warning", "TRANSLATION_STALE", 1, "Source bytes changed or have not been recorded after translation review.")
@@ -342,6 +400,8 @@ class Auditor:
                     return [(t.info, t.content) for t in tokens if t.type == "fence" and t.info.split(maxsplit=1)[0:1] not in [[], ["text"], ["plaintext"], ["mermaid"]]]
                 if code(source) != code(target):
                     self.add(target, "warning", "TRANSLATION_CODE", 1, "Executable/configuration examples differ from the source; review intentionally localized exceptions.")
+            for pages in groups.values():
+                self.check_locale_links(pages)
         except (ValueError, OSError, UnicodeError, KeyError, TypeError, yaml.YAMLError) as exc:
             self.add(manifest, "error", "TRANSLATION_MANIFEST", 1, f"Invalid or unreadable translation manifest ({type(exc).__name__}).")
 

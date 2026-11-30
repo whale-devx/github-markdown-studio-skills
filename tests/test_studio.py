@@ -233,6 +233,26 @@ class AuditTests(unittest.TestCase):
     def test_translation_current(self):
         self.assertEqual(self.manifest()["counts"]["warning"], 0)
 
+    def test_locale_switches_match_labels_to_sibling_pages(self):
+        source = self.put("README.md", "English · [**ไทย**][th] · [简体中文](zh.md)\n\n[th]: docs/th.md")
+        thai = self.put("docs/th.md", "[English](../README.md) · ไทย · [简体中文](/zh.md)")
+        chinese = self.put("zh.md", "[English](README.md) · [ไทย](docs/th.md) · 简体中文")
+        entries = [{"source": "README.md", "source_sha256": audit.digest(source),
+                    "target": page.relative_to(self.root).as_posix(), "target_sha256": audit.digest(page),
+                    "language": language} for page, language in [(thai, "th"), (chinese, "zh-CN")]]
+        self.put("i18n.json", json.dumps({"version": 1, "source_language": "en", "translations": entries,
+                                         "navigation_labels": {"en": "English", "th": "ไทย", "zh-CN": "简体中文"}}))
+        def navigation():
+            report = audit.Auditor(self.root).run([], "i18n.json")
+            return [f for f in report["findings"] if f["code"] == "TRANSLATION_NAVIGATION"]
+        self.assertEqual(navigation(), [])
+        self.put("docs/th.md", "[English](../zh.md) · ไทย · `[简体中文](/zh.md)`")
+        findings = navigation()
+        self.assertEqual(len(findings), 2)
+        self.assertTrue(all(Path(f["path"]) == Path("docs/th.md") for f in findings))
+        self.assertIn("English", findings[0]["message"])
+        self.assertIn("简体中文", findings[1]["message"])
+
     def test_translation_stale(self):
         self.assertIn("TRANSLATION_STALE", self.codes(self.manifest(stale=True)))
 

@@ -22,6 +22,16 @@ A changed source produces `TRANSLATION_STALE`. A changed target produces `TRANSL
 
 Never refresh hashes just to make a check green. Review the source diff, update the target, verify navigation and examples, then record new hashes. For CI, `--strict` makes drift warnings fail the command. Audit mode never writes the manifest.
 
+For pages with a Markdown language selector, set `source_language` and add
+`"navigation_labels": {"en": "English", "th": "ไทย", "zh-CN": "简体中文"}` to the manifest.
+Use the exact visible labels from your project. On each page the audit reads the first
+inline block containing a link with a declared label. Keep the selector together in
+that block and link each other language to its page in the same translation group.
+The active language can be plain text. A missing label or a label pointing to a
+different page produces `TRANSLATION_NAVIGATION`, even when that file exists.
+This check supports repository-local Markdown and reference links. Review HTML
+selectors, external language sites and the rendered placement separately.
+
 ## Visual localization
 
 Use a single canonical diagram topology and translate labels into locale-specific assets. Keep theme variants derived from that locale's same layout. Prefer short labels and a text explanation outside the image. For RTL, inspect text direction, numbering, arrows, mixed Latin identifiers and alignment. Do not mirror a causal flow without checking its meaning.

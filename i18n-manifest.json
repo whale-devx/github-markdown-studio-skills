@@ -1,6 +1,7 @@
 {
   "version": 1,
   "source_language": "en",
+  "navigation_labels": {"en": "English", "th": "ไทย", "zh-CN": "简体中文"},
   "translations": [
     {
       "source": "README.md",
