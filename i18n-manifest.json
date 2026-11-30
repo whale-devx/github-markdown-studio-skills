@@ -6,8 +6,15 @@
       "source": "README.md",
       "target": "README.th.md",
       "language": "th",
-      "source_sha256": "185e40345a4890994b821336dcfd6fc1c072106a9e6ea5ca5604bddc5669cdbf",
-      "target_sha256": "5b9fbea9a77ab5ec650b891e3da7aac89caea461f4484a77d26523ce8662ed92"
+      "source_sha256": "9ecdc1b55c32937b4df66590a12a148e7f4de5df002ea26386898a5fc8d90909",
+      "target_sha256": "e9b3cdbb6e7b687e58c2aebeec4494be541a0a411e411366f43f38206a7fc681"
+    },
+    {
+      "source": "README.md",
+      "target": "README.zh-CN.md",
+      "language": "zh-CN",
+      "source_sha256": "9ecdc1b55c32937b4df66590a12a148e7f4de5df002ea26386898a5fc8d90909",
+      "target_sha256": "d3aff4120cec79021e85db43700ad4da51fc6c1912d967955ef54a603ad045a6"
     },
     {
       "source": "examples/advanced-formatting.en.md",
