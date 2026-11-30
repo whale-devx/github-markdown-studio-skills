@@ -286,6 +286,10 @@ class AuditTests(unittest.TestCase):
 
 
 class RenderTests(unittest.TestCase):
+    def test_installed_readme_starter_matches_gallery_input(self):
+        starter = SCRIPTS.parent / "assets/readme-workflow.json"
+        self.assertEqual(json.loads(starter.read_bytes()), json.loads((ROOT / "examples/workflow.json").read_bytes()))
+
     def setUp(self):
         self.spec = json.loads((ROOT / "examples/workflow.json").read_text(encoding="utf-8"))
 
