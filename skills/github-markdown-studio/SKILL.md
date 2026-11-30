@@ -96,7 +96,7 @@ Follow the repository's language policy; do not infer a canonical source languag
 
 Prefer linked locale-specific files or directories over interleaved paragraph-by-paragraph translations. Keep navigation meaningful in each language. Preserve explicit anchors where appropriate and verify localized links. Use text language labels, not national flags. Keep an agreed glossary and a translation manifest that records the source and target hashes only after review.
 
-For a multilingual README with motion, follow the [landing-page example](references/document-design.md#multilingual-readme-with-motion).
+For a multilingual README with motion, use the [landing-page recipe](references/document-design.md#multilingual-readme-with-motion) and its bundled [three-language diagram starter](assets/readme-workflow.json).
 
 Support requested locales through the host model, but do not claim native-language quality or universal script/font support. Check right-to-left reading order and text shaping when relevant; report missing review honestly.
 

@@ -47,3 +47,30 @@ Give readers one concrete example before the longer feature list. For a skill, s
 When motion is requested, choose a transition that explains the example, such as a line connecting a request, a clarifying question and the resulting prompt. Store the animation as a repository image. Keep every step visible in a static frame. Use a short animation that finishes on its own, and disable it with `prefers-reduced-motion` for an animated SVG. Confirm each GitHub-rendered page loads the intended image and test the reduced-motion setting in a browser.
 
 The [English, Thai and Simplified Chinese Prompter READMEs](https://github.com/whale-devx/prompter-skills/tree/f43ffa850ecd04464caccea650ab39643d843234) show one implementation with a localized dialogue and a single-pass line animation.
+
+### Start from an installed skill
+
+For a project-local Codex install, run these commands from the project root. The input ships with the skill. An installation in another directory can use the same two files relative to its skill root.
+
+```sh
+python .agents/skills/github-markdown-studio/scripts/render_diagram.py .agents/skills/github-markdown-studio/assets/readme-workflow.json --output docs/assets/readme-workflow
+```
+
+This creates six SVGs and a manifest in the output directory. The starter describes the documentation workflow. For another project, copy the JSON to a project-owned path, replace its steps with that project's real example in all three languages, then run the renderer on your copy. Choose a new output directory for the first render.
+
+On each README, put its language selector below the title. For example, the English page uses:
+
+```markdown
+**English** · [ไทย](README.th.md) · [简体中文](README.zh-CN.md)
+```
+
+On the Thai and Chinese pages, make the current language plain or bold text and link English to `README.md`. Embed the matching light and dark assets near the example. For the starter's English page:
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-workflow/workflow.en.dark.svg">
+  <img src="docs/assets/readme-workflow/workflow.en.light.svg" alt="Read the source, choose a visual, localize it, and verify the result.">
+</picture>
+```
+
+Use `workflow.th` and `workflow.zh-CN` as the filename prefixes in the other two pages and translate the alt text. When changing the diagram, review all six outputs before updating the README.
